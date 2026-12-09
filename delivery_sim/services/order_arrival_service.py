@@ -24,7 +24,7 @@ class OrderArrivalService:
 
     def __init__(self, env, event_dispatcher, order_repository,
                     restaurant_repository, driver_repository, config, id_generator,
-                    operational_rng_manager, curation_policy=None):
+                    operational_rng_manager, curation_policy=None, feed_policy=None):
 
             """Initialize the order arrival service."""
             self.logger = get_logger("services.order_arrival")
@@ -49,12 +49,20 @@ class OrderArrivalService:
             # the customer chooses by distance alone).
             self.curation_policy = curation_policy
 
+            # Feed policy (Dec 2026; may be None). When set, every arrival sees a
+            # ranked feed: the policy returns position weights that multiply the
+            # odds of the restaurants in the feed's top positions. Mutually
+            # exclusive with curation_policy (validated in OperationalConfig).
+            self.feed_policy = feed_policy
+            self._last_feed_decision = None
+
             # Customer choice model. beta = proximity sensitivity, b = boost applied
             # to the slotted restaurant. The model draws on restaurant_selection.
             self.choice_model = CustomerChoiceModel(
                 beta=config.customer_distance_sensitivity,
                 b=config.recommendation_boost,
                 selection_stream=self.restaurant_selection_stream,
+                price_sensitivity=getattr(config, 'customer_price_sensitivity', 0.0),
             )
 
             # Under Policy U nothing is ever slotted, so the boost is inert whatever
@@ -128,6 +136,8 @@ class OrderArrivalService:
                         origin_restaurant_id=origin_restaurant_id,
                         curation_decision=curation_decision,
                         slotted_restaurant_id=self._last_boost_id,
+                        restaurant_price=self._last_selected_price,
+                        feed_decision=self._last_feed_decision,
                     )
 
             self.order_repository.add(new_order)
@@ -207,8 +217,24 @@ class OrderArrivalService:
 
         self._last_boost_id = boost_id
 
+        # Feed (Dec 2026): the feed policy orders the candidates; their position
+        # weights multiply the customer's choice odds. No slot is used.
+        display_weights = None
+        self._last_feed_decision = None
+        if self.feed_policy is not None:
+            display_weights, feed_decision = self.feed_policy.rank(customer_location)
+            curation_result = 'feed_' + feed_decision['mode']
+            self._last_feed_decision = feed_decision
+
         # One softmax draw resolves the customer's choice for every policy.
-        selected = self.choice_model.select(customer_location, restaurants, boost_id)
+        selected = self.choice_model.select(customer_location, restaurants, boost_id,
+                                            display_weights)
+        self._last_selected_price = selected.price
+        if self._last_feed_decision is not None:
+            ranking = self._last_feed_decision['ranking']
+            self._last_feed_decision['chosen_position'] = (
+                ranking.index(selected.restaurant_id) + 1
+                if selected.restaurant_id in ranking else None)
 
         # Endogenous compliance: did the customer land on the slotted restaurant?
         if boost_id is None:

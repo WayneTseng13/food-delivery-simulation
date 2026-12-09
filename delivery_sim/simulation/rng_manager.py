@@ -176,6 +176,9 @@ class OperationalRNGManager:
             'customer_locations': operational_master_seed + base_offset + 4,
             'driver_initial_locations': operational_master_seed + base_offset + 5,
             'restaurant_selection': operational_master_seed + base_offset + 6,
+            # Feed model (Dec 2026): random feed ordering only. A separate stream,
+            # so adding it changes no other stream and non-random feeds never draw.
+            'feed_ordering': operational_master_seed + base_offset + 7,
 
         }
         

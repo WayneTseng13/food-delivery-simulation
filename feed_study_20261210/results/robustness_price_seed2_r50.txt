@@ -1,0 +1,25 @@
+ROBUSTNESS: price seed 2, beta recalibrated = 0.5803, 50 paired reps
+prices: R1:$14.44 R2:$10.00 R3:$25.56 R4:$23.33 R5:$30.00 R6:$21.11 R7:$16.67 R8:$18.89 R9:$27.78 R10:$12.22
+corr(price, catchment) = -0.27
+ratio 7: paired vs customer_first (Δfulfil min, Δprice $)
+   random         λ=None: Δfulfil +0.64±0.10  Δprice +0.39±0.03
+   greedy         λ=0.0: Δfulfil -0.25±0.10  Δprice +0.57±0.03
+   aware          λ=0.0: Δfulfil -0.30±0.09  Δprice +0.44±0.03
+   greedy         λ=0.15: Δfulfil +0.02±0.11  Δprice +0.90±0.03
+   aware          λ=0.15: Δfulfil -0.16±0.10  Δprice +0.80±0.03
+   greedy         λ=1000.0: Δfulfil +0.64±0.12  Δprice +1.18±0.03
+   aware          λ=1000.0: Δfulfil +0.57±0.12  Δprice +1.28±0.04
+   aware - greedy λ=0.0: Δfulfil -0.05±0.09  Δprice -0.13±0.02
+   aware - greedy λ=0.15: Δfulfil -0.18±0.11  Δprice -0.10±0.02
+   aware - greedy λ=1000.0: Δfulfil -0.07±0.10  Δprice +0.09±0.02
+ratio 10: paired vs customer_first (Δfulfil min, Δprice $)
+   random         λ=None: Δfulfil +1.22±0.20  Δprice +0.39±0.03
+   greedy         λ=0.0: Δfulfil -0.29±0.16  Δprice +0.57±0.03
+   aware          λ=0.0: Δfulfil -0.22±0.18  Δprice +0.46±0.03
+   greedy         λ=0.15: Δfulfil +0.31±0.16  Δprice +0.92±0.03
+   aware          λ=0.15: Δfulfil +0.14±0.16  Δprice +0.83±0.03
+   greedy         λ=1000.0: Δfulfil +1.17±0.20  Δprice +1.18±0.03
+   aware          λ=1000.0: Δfulfil +1.09±0.21  Δprice +1.28±0.04
+   aware - greedy λ=0.0: Δfulfil +0.07±0.19  Δprice -0.11±0.02
+   aware - greedy λ=0.15: Δfulfil -0.16±0.14  Δprice -0.09±0.02
+   aware - greedy λ=1000.0: Δfulfil -0.07±0.17  Δprice +0.09±0.02

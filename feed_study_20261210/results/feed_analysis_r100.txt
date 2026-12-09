@@ -1,0 +1,120 @@
+FEED STUDY ANALYSIS  (100 paired replications per cell, beta=0.6088, gamma=0.0995)
+====================================================================================================
+GATE: realized choice behaviour vs offline references (mean over all reps and both loads; ±95% CI)
+  none            p_nearest  sim  0.4007 ±0.0018 | offline  0.4000 | z=+0.81 OK
+  none            revenue    sim 17.4327 ±0.0210 | offline 17.4312 | z=+0.14 OK
+  none            leg_km     sim  2.7567 ±0.0063 | offline  2.7550 | z=+0.50 OK
+  none            demand shares: largest |z| over 10 restaurants = 2.67
+  random          p_nearest  sim  0.4128 ±0.0019 | offline  0.4112 | z=+1.59 OK
+  random          revenue    sim 17.3589 ±0.0208 | offline 17.3489 | z=+0.95 OK
+  random          leg_km     sim  2.6528 ±0.0057 | offline  2.6552 | z=-0.82 OK
+  random          demand shares: largest |z| over 10 restaurants = 1.80
+  customer_first  p_nearest  sim  0.4610 ±0.0019 | offline  0.4591 | z=+1.89 OK
+  customer_first  revenue    sim 17.1389 ±0.0201 | offline 17.1298 | z=+0.89 OK
+  customer_first  leg_km     sim  2.4818 ±0.0061 | offline  2.4829 | z=-0.37 OK
+  customer_first  demand shares: largest |z| over 10 restaurants = 1.79
+GATE PASSED
+
+STEADY STATE: delivered share (min over reps) and backlog slope (orders/min, mean)
+  ratio 7: min delivered share 0.972; largest |mean backlog slope| 0.0002
+  ratio 10: min delivered share 0.955; largest |mean backlog slope| 0.0023
+
+TABLE: ratio 7 (driver every 7 min). Means; 95% CI half-width in brackets for fulfil and price.
+  policy                  fulfil min    wait min  pickup min      leg km     price $     P(near)        util   cust util    idle drv   pos1  pos2  pos3  pos4   off  top=gr
+  none                    16.239[0.31]   2.723       7.716       2.757      17.433[0.03]   0.401       0.855      -5.606       0.443    
+  random                  15.636[0.30]   2.456       7.610       2.653      17.359[0.03]   0.413       0.844      -5.490       0.465      0.29  0.23  0.20  0.18  0.09    0.25
+  customer_first          14.774[0.28]   2.155       7.431       2.482      17.139[0.03]   0.461       0.824      -5.283       0.503      0.56  0.21  0.09  0.06  0.08    0.58
+  greedy(λ=0)             14.584[0.29]   2.099       7.291       2.481      17.548[0.03]   0.479       0.818      -5.348       0.512      0.46  0.25  0.13  0.08  0.08    1.00
+  aware(λ=0)              14.551[0.28]   2.095       7.296       2.467      17.498[0.03]   0.481       0.817      -5.327       0.515      0.52  0.18  0.10  0.11  0.08    0.84
+  greedy(λ=0.05)          14.701[0.29]   2.165       7.330       2.486      17.666[0.03]   0.473       0.820      -5.373       0.507      0.43  0.27  0.13  0.08  0.08    1.00
+  aware(λ=0.05)           14.606[0.29]   2.133       7.306       2.469      17.603[0.03]   0.487       0.817      -5.346       0.512      0.50  0.19  0.11  0.12  0.08    0.79
+  greedy(λ=0.15)          14.837[0.29]   2.201       7.391       2.502      17.824[0.03]   0.463       0.824      -5.415       0.501      0.36  0.28  0.17  0.09  0.09    1.00
+  aware(λ=0.15)           14.724[0.30]   2.176       7.348       2.481      17.792[0.03]   0.483       0.820      -5.389       0.506      0.45  0.19  0.12  0.15  0.09    0.78
+  greedy(λ=0.5)           15.118[0.30]   2.306       7.473       2.545      18.024[0.03]   0.448       0.830      -5.491       0.487      0.30  0.23  0.24  0.14  0.09    1.00
+  aware(λ=0.5)            15.111[0.30]   2.310       7.470       2.543      18.080[0.03]   0.453       0.829      -5.498       0.489      0.36  0.17  0.13  0.25  0.09    0.83
+  greedy(λ=inf)           15.293[0.28]   2.339       7.544       2.575      18.075[0.03]   0.436       0.835      -5.529       0.481      0.26  0.23  0.20  0.22  0.09    1.00
+  aware(λ=inf)            15.259[0.30]   2.348       7.518       2.569      18.136[0.03]   0.442       0.834      -5.533       0.484      0.34  0.16  0.10  0.31  0.09    0.77
+
+TABLE: ratio 10 (driver every 10 min). Means; 95% CI half-width in brackets for fulfil and price.
+  policy                  fulfil min    wait min  pickup min      leg km     price $     P(near)        util   cust util    idle drv   pos1  pos2  pos3  pos4   off  top=gr
+  none                    25.819[1.08]  11.698       8.015       2.757      17.433[0.03]   0.401       0.978      -5.606       0.089    
+  random                  24.683[1.01]  10.801       8.008       2.653      17.359[0.03]   0.413       0.975      -5.490       0.101      0.29  0.23  0.20  0.18  0.09    0.25
+  customer_first          23.067[0.86]   9.550       8.031       2.482      17.139[0.03]   0.461       0.969      -5.283       0.120      0.56  0.21  0.09  0.06  0.08    0.63
+  greedy(λ=0)             22.762[0.86]   9.352       7.968       2.462      17.567[0.03]   0.491       0.967      -5.333       0.125      0.49  0.24  0.12  0.07  0.08    1.00
+  aware(λ=0)              22.742[0.87]   9.349       7.970       2.455      17.514[0.03]   0.488       0.967      -5.317       0.128      0.53  0.19  0.10  0.10  0.08    0.86
+  greedy(λ=0.05)          23.010[0.87]   9.553       7.988       2.471      17.682[0.03]   0.480       0.968      -5.361       0.122      0.44  0.27  0.12  0.08  0.08    1.00
+  aware(λ=0.05)           22.857[0.85]   9.446       7.969       2.456      17.622[0.03]   0.495       0.967      -5.336       0.127      0.51  0.19  0.10  0.11  0.08    0.81
+  greedy(λ=0.15)          23.252[0.91]   9.731       7.990       2.497      17.851[0.03]   0.465       0.969      -5.414       0.120      0.37  0.28  0.17  0.09  0.09    1.00
+  aware(λ=0.15)           23.150[0.89]   9.690       7.985       2.473      17.825[0.03]   0.488       0.968      -5.386       0.122      0.46  0.19  0.12  0.15  0.09    0.78
+  greedy(λ=0.5)           23.673[0.92]  10.029       8.002       2.542      18.033[0.03]   0.449       0.971      -5.489       0.114      0.30  0.23  0.24  0.14  0.09    1.00
+  aware(λ=0.5)            23.737[0.91]  10.105       8.010       2.541      18.094[0.03]   0.453       0.970      -5.498       0.114      0.36  0.17  0.12  0.26  0.09    0.82
+  greedy(λ=inf)           23.968[0.94]  10.239       8.014       2.575      18.075[0.03]   0.436       0.972      -5.529       0.110      0.26  0.23  0.20  0.22  0.09    1.00
+  aware(λ=inf)            24.003[0.94]  10.276       8.022       2.569      18.136[0.03]   0.442       0.973      -5.533       0.109      0.34  0.16  0.10  0.31  0.09    0.77
+
+RQ1  Does feed order matter for the fleet? Paired differences (row minus reference), mean±95% CI
+  ratio 7
+    none             vs random         : fulfil +0.60±0.08 min | wait +0.27±0.06 | leg +0.104±0.007 km | price +0.07±0.02 $
+    customer_first   vs random         : fulfil -0.86±0.08 min | wait -0.30±0.05 | leg -0.171±0.006 km | price -0.22±0.02 $
+    greedy(λ=0)      vs random         : fulfil -1.05±0.07 min | wait -0.36±0.04 | leg -0.172±0.007 km | price +0.19±0.02 $
+    aware(λ=0)       vs random         : fulfil -1.09±0.07 min | wait -0.36±0.04 | leg -0.186±0.007 km | price +0.14±0.02 $
+    none             vs customer_first : fulfil +1.46±0.08 min | wait +0.57±0.07 | leg +0.275±0.007 km | price +0.29±0.02 $
+    greedy(λ=0)      vs customer_first : fulfil -0.19±0.07 min | wait -0.06±0.04 | leg -0.001±0.005 km | price +0.41±0.02 $
+    aware(λ=0)       vs customer_first : fulfil -0.22±0.06 min | wait -0.06±0.04 | leg -0.015±0.005 km | price +0.36±0.01 $
+  ratio 10
+    none             vs random         : fulfil +1.14±0.23 min | wait +0.90±0.22 | leg +0.104±0.007 km | price +0.07±0.02 $
+    customer_first   vs random         : fulfil -1.62±0.22 min | wait -1.25±0.21 | leg -0.171±0.006 km | price -0.22±0.02 $
+    greedy(λ=0)      vs random         : fulfil -1.92±0.24 min | wait -1.45±0.23 | leg -0.191±0.007 km | price +0.21±0.02 $
+    aware(λ=0)       vs random         : fulfil -1.94±0.22 min | wait -1.45±0.21 | leg -0.198±0.007 km | price +0.16±0.02 $
+    none             vs customer_first : fulfil +2.75±0.29 min | wait +2.15±0.29 | leg +0.275±0.007 km | price +0.29±0.02 $
+    greedy(λ=0)      vs customer_first : fulfil -0.30±0.14 min | wait -0.20±0.12 | leg -0.020±0.004 km | price +0.43±0.01 $
+    aware(λ=0)       vs customer_first : fulfil -0.33±0.15 min | wait -0.20±0.13 | leg -0.027±0.005 km | price +0.38±0.01 $
+
+RQ2  Revenue-fulfillment frontier, paired vs customer_first: Δprice $/order, Δfulfil min (mean±CI)
+  ratio 7
+    greedy(λ=0)        Δprice +0.41±0.02  Δfulfil -0.19±0.07  Δleg -0.001±0.005  Δcust_util -0.066±0.004 km-eq
+    greedy(λ=0.05)     Δprice +0.53±0.02  Δfulfil -0.07±0.08  Δleg +0.004±0.005  Δcust_util -0.090±0.005 km-eq
+    greedy(λ=0.15)     Δprice +0.69±0.02  Δfulfil +0.06±0.08  Δleg +0.021±0.006  Δcust_util -0.133±0.005 km-eq
+    greedy(λ=0.5)      Δprice +0.88±0.02  Δfulfil +0.34±0.08  Δleg +0.063±0.007  Δcust_util -0.208±0.007 km-eq
+    greedy(λ=inf)      Δprice +0.94±0.02  Δfulfil +0.52±0.07  Δleg +0.094±0.007  Δcust_util -0.247±0.007 km-eq
+    greedy: marginal Δfulfil per extra $ of price, between consecutive λ: +0.99, +0.86, +1.41, +3.40
+    aware(λ=0)         Δprice +0.36±0.01  Δfulfil -0.22±0.06  Δleg -0.015±0.005  Δcust_util -0.044±0.005 km-eq
+    aware(λ=0.05)      Δprice +0.46±0.02  Δfulfil -0.17±0.07  Δleg -0.013±0.005  Δcust_util -0.063±0.005 km-eq
+    aware(λ=0.15)      Δprice +0.65±0.02  Δfulfil -0.05±0.09  Δleg -0.000±0.006  Δcust_util -0.106±0.005 km-eq
+    aware(λ=0.5)       Δprice +0.94±0.02  Δfulfil +0.34±0.08  Δleg +0.061±0.007  Δcust_util -0.215±0.007 km-eq
+    aware(λ=inf)       Δprice +1.00±0.02  Δfulfil +0.49±0.09  Δleg +0.087±0.007  Δcust_util -0.250±0.007 km-eq
+    aware: marginal Δfulfil per extra $ of price, between consecutive λ: +0.52, +0.62, +1.34, +2.65
+  ratio 10
+    greedy(λ=0)        Δprice +0.43±0.01  Δfulfil -0.30±0.14  Δleg -0.020±0.004  Δcust_util -0.050±0.004 km-eq
+    greedy(λ=0.05)     Δprice +0.54±0.02  Δfulfil -0.06±0.17  Δleg -0.010±0.005  Δcust_util -0.078±0.005 km-eq
+    greedy(λ=0.15)     Δprice +0.71±0.02  Δfulfil +0.19±0.15  Δleg +0.015±0.007  Δcust_util -0.131±0.006 km-eq
+    greedy(λ=0.5)      Δprice +0.89±0.02  Δfulfil +0.61±0.19  Δleg +0.060±0.007  Δcust_util -0.206±0.007 km-eq
+    greedy(λ=inf)      Δprice +0.94±0.02  Δfulfil +0.90±0.20  Δleg +0.094±0.007  Δcust_util -0.247±0.007 km-eq
+    greedy: marginal Δfulfil per extra $ of price, between consecutive λ: +2.14, +1.44, +2.31, +7.01
+    aware(λ=0)         Δprice +0.38±0.01  Δfulfil -0.33±0.15  Δleg -0.027±0.005  Δcust_util -0.034±0.004 km-eq
+    aware(λ=0.05)      Δprice +0.48±0.01  Δfulfil -0.21±0.16  Δleg -0.025±0.005  Δcust_util -0.054±0.005 km-eq
+    aware(λ=0.15)      Δprice +0.69±0.02  Δfulfil +0.08±0.18  Δleg -0.009±0.005  Δcust_util -0.103±0.005 km-eq
+    aware(λ=0.5)       Δprice +0.95±0.02  Δfulfil +0.67±0.20  Δleg +0.059±0.007  Δcust_util -0.215±0.007 km-eq
+    aware(λ=inf)       Δprice +1.00±0.02  Δfulfil +0.94±0.18  Δleg +0.087±0.007  Δcust_util -0.250±0.007 km-eq
+    aware: marginal Δfulfil per extra $ of price, between consecutive λ: +1.07, +1.45, +2.18, +6.25
+
+RQ3a  aware minus greedy at the same λ (paired): Δfulfil min, Δprice $, Δleg km
+  ratio 7 λ=   0: fulfil -0.03±0.07  price -0.05±0.01  leg -0.014±0.005  top-1 agreement 0.84  full agreement 0.50
+  ratio 7 λ=0.05: fulfil -0.10±0.07  price -0.06±0.01  leg -0.017±0.005  top-1 agreement 0.79  full agreement 0.46
+  ratio 7 λ=0.15: fulfil -0.11±0.08  price -0.03±0.01  leg -0.021±0.005  top-1 agreement 0.78  full agreement 0.42
+  ratio 7 λ= 0.5: fulfil -0.01±0.08  price +0.06±0.01  leg -0.003±0.005  top-1 agreement 0.83  full agreement 0.50
+  ratio 7 λ= inf: fulfil -0.03±0.08  price +0.06±0.01  leg -0.007±0.004  top-1 agreement 0.77  full agreement 0.55
+  ratio 10 λ=   0: fulfil -0.02±0.16  price -0.05±0.01  leg -0.007±0.004  top-1 agreement 0.86  full agreement 0.50
+  ratio 10 λ=0.05: fulfil -0.15±0.18  price -0.06±0.01  leg -0.015±0.005  top-1 agreement 0.81  full agreement 0.46
+  ratio 10 λ=0.15: fulfil -0.10±0.16  price -0.03±0.01  leg -0.024±0.005  top-1 agreement 0.78  full agreement 0.42
+  ratio 10 λ= 0.5: fulfil +0.06±0.18  price +0.06±0.01  leg -0.001±0.004  top-1 agreement 0.82  full agreement 0.49
+  ratio 10 λ= inf: fulfil +0.03±0.17  price +0.06±0.01  leg -0.007±0.004  top-1 agreement 0.77  full agreement 0.55
+
+RQ3b  aware minus greedy at MATCHED revenue (fulfil interpolated along each λ path; bootstrap 2000 over reps)
+  ratio 7, revenue of greedy(λ=0.05) = $17.67: aware − greedy fulfil = -0.055 min  [95% -0.123, +0.011]
+  ratio 7, revenue of greedy(λ=0.15) = $17.82: aware − greedy fulfil = -0.071 min  [95% -0.146, +0.009]
+  ratio 7, revenue of greedy(λ=0.5) = $18.02: aware − greedy fulfil = -0.083 min  [95% -0.157, -0.007]
+  ratio 7: max revenue greedy $18.07, aware $18.14; paired Δ at λ=inf +0.06±0.01 $
+  ratio 10, revenue of greedy(λ=0.05) = $17.68: aware − greedy fulfil = -0.067 min  [95% -0.236, +0.090]
+  ratio 10, revenue of greedy(λ=0.15) = $17.85: aware − greedy fulfil = -0.043 min  [95% -0.197, +0.099]
+  ratio 10, revenue of greedy(λ=0.5) = $18.03: aware − greedy fulfil = -0.069 min  [95% -0.249, +0.104]
+  ratio 10: max revenue greedy $18.07, aware $18.14; paired Δ at λ=inf +0.06±0.01 $

@@ -1,0 +1,28 @@
+26 cells x 100 reps, beta=0.6088, gamma=0.0995
+  (7.0, 'none', None) done in 95s  fulfil=16.24
+  (7.0, 'random', None) done in 108s  fulfil=15.64
+  (7.0, 'customer_first', None) done in 102s  fulfil=14.77
+  (7.0, 'greedy', 0.0) done in 101s  fulfil=14.58
+  (7.0, 'aware', 0.0) done in 114s  fulfil=14.55
+  (7.0, 'greedy', 0.05) done in 108s  fulfil=14.70
+  (7.0, 'aware', 0.05) done in 108s  fulfil=14.61
+  (7.0, 'greedy', 0.15) done in 99s  fulfil=14.84
+  (7.0, 'aware', 0.15) done in 117s  fulfil=14.72
+  (7.0, 'greedy', 0.5) done in 108s  fulfil=15.12
+  (7.0, 'aware', 0.5) done in 124s  fulfil=15.11
+  (7.0, 'greedy', 1000.0) done in 110s  fulfil=15.29
+  (7.0, 'aware', 1000.0) done in 130s  fulfil=15.26
+  (10.0, 'none', None) done in 132s  fulfil=25.82
+  (10.0, 'random', None) done in 148s  fulfil=24.68
+  (10.0, 'customer_first', None) done in 137s  fulfil=23.07
+  (10.0, 'greedy', 0.0) done in 133s  fulfil=22.76
+  (10.0, 'aware', 0.0) done in 138s  fulfil=22.74
+  (10.0, 'greedy', 0.05) done in 120s  fulfil=23.01
+  (10.0, 'aware', 0.05) done in 124s  fulfil=22.86
+  (10.0, 'greedy', 0.15) done in 120s  fulfil=23.25
+  (10.0, 'aware', 0.15) done in 129s  fulfil=23.15
+  (10.0, 'greedy', 0.5) done in 111s  fulfil=23.67
+  (10.0, 'aware', 0.5) done in 114s  fulfil=23.74
+  (10.0, 'greedy', 1000.0) done in 110s  fulfil=23.97
+  (10.0, 'aware', 1000.0) done in 115s  fulfil=24.00
+done in 1543s

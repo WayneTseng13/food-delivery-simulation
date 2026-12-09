@@ -15,7 +15,8 @@ class Order:
                 arrival_time, curation_result=None, customer_complied=None,
                 featuring_penalty=None, arrival_state=None,
                 origin_restaurant_id=None, curation_decision=None,
-                slotted_restaurant_id=None):
+                slotted_restaurant_id=None, restaurant_price=None,
+                feed_decision=None):
         """Initialize a new order with its basic properties."""
         self.logger = get_logger("entities.order")
 
@@ -74,6 +75,14 @@ class Order:
         # 'slotted_featured'}. None for every other policy.
         self.slotted_restaurant_id = slotted_restaurant_id
         self.curation_decision = curation_decision
+
+        # Feed model (Dec 2026). restaurant_price: price of the restaurant the
+        # customer ordered from (None if prices are not modelled). feed_decision:
+        # under a feed policy, the FeedPolicy.rank() record plus
+        # 'chosen_position' (1..M, or None if the chosen restaurant was not in
+        # the feed's candidate set). None when no feed is active.
+        self.restaurant_price = restaurant_price
+        self.feed_decision = feed_decision
 
         # State and relationships
         self.state = OrderState.CREATED

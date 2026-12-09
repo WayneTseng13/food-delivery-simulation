@@ -33,6 +33,7 @@ from delivery_sim.system_data.system_snapshot_repository import SystemSnapshotRe
 from delivery_sim.utils.priority_scoring import PriorityScorer
 from delivery_sim.event_collectors.collector_registry import EventCollectorRegistry
 from delivery_sim.utils.curation_policy import CurationPolicy
+from delivery_sim.utils.feed_policy import FeedPolicy
 
 class SimulationRunner:
     """
@@ -233,6 +234,19 @@ class SimulationRunner:
                 f"Unknown curation_policy: {self.config.curation_policy!r}"
             )
 
+        # Feed policy (Dec 2026): an ordered feed instead of a single slot.
+        # Mutually exclusive with curation_policy (validated in OperationalConfig).
+        feed_policy_name = getattr(self.config, 'feed_policy', None)
+        if feed_policy_name is not None:
+            feed_policy = FeedPolicy(
+                restaurant_repository=self.restaurant_repository,
+                driver_repository=self.driver_repository,
+                config=self.config,
+                ordering_stream=self.operational_rng.get_stream('feed_ordering'),
+            )
+        else:
+            feed_policy = None
+
         policy_label = (
             type(curation_policy).__name__
             if curation_policy is not None
@@ -251,7 +265,8 @@ class SimulationRunner:
                 config=self.config,
                 id_generator=self.id_generators['order'],
                 operational_rng_manager=self.operational_rng,
-                curation_policy=curation_policy                    # NEW
+                curation_policy=curation_policy,                   # NEW
+                feed_policy=feed_policy,
             ),
 
             'driver_arrival': DriverArrivalService(
@@ -371,6 +386,7 @@ class SimulationRunner:
         run_context = {
             'simulation_duration': self.env.now,   # actual end time (not config's nominal)
             'featured_restaurant_id': self.config.featured_restaurant_id,
+            'feed_policy': getattr(self.config, 'feed_policy', None),
             # future: 'featured_tau', 'curation_policy', ... one line each
         }
 

@@ -49,7 +49,12 @@ class OperationalConfig:
                  curation_lambda=0.0,                 # 'aware': km one R_F order is worth
                  platform_beta=None,                  # 'aware': platform's belief of beta (None = true beta)
                  curation_rule='delta_v',             # 'aware': 'delta_v' | 'greedy' (argmax v_j, ignores P)
-                 curation_lambda_busy=None):          # 'aware': lambda when NO idle driver (None = curation_lambda)
+                 curation_lambda_busy=None,           # 'aware': lambda when NO idle driver (None = curation_lambda)
+                 # Feed model (Dec 2026). All off by default.
+                 customer_price_sensitivity=0.0,      # gamma (per $), net price coefficient, >= 0
+                 feed_policy=None,                    # None | 'random' | 'customer_first' | 'greedy' | 'aware'
+                 feed_lambda=0.0,                     # km of fleet travel one $ of price is worth
+                 feed_position_weights=(2.0, 1.5, 1.25, 1.125)):  # odds multipliers, positions 1..M
 
         # Arrival process parameters
         self.mean_order_inter_arrival_time = mean_order_inter_arrival_time
@@ -128,6 +133,25 @@ class OperationalConfig:
                 raise ValueError("curation_lambda_busy requires featured_restaurant_id.")
         self.curation_lambda_busy = curation_lambda_busy
 
+        # Feed model parameters. A feed and the single-slot curation are two
+        # different display mechanisms; only one may be active.
+        if customer_price_sensitivity < 0.0:
+            raise ValueError(f"customer_price_sensitivity must be >= 0, got {customer_price_sensitivity}.")
+        valid_feeds = {None, 'random', 'customer_first', 'greedy', 'aware'}
+        if feed_policy not in valid_feeds:
+            raise ValueError(f"Invalid feed_policy: {feed_policy!r}. Must be one of {valid_feeds}.")
+        if feed_policy is not None and curation_policy is not None:
+            raise ValueError("feed_policy and curation_policy cannot both be set "
+                             "(feed vs single slot are alternative display models).")
+        if feed_lambda < 0.0:
+            raise ValueError(f"feed_lambda must be >= 0, got {feed_lambda}.")
+        if any(w <= 0 for w in feed_position_weights):
+            raise ValueError("feed_position_weights must all be > 0.")
+        self.customer_price_sensitivity = customer_price_sensitivity
+        self.feed_policy = feed_policy
+        self.feed_lambda = feed_lambda
+        self.feed_position_weights = tuple(feed_position_weights)
+
     def __str__(self):
         return (f"OperationalConfig("
                 f"order_interval={self.mean_order_inter_arrival_time}min, "
@@ -142,7 +166,10 @@ class OperationalConfig:
                 f"b={self.recommendation_boost}, "
                 f"lambda={self.curation_lambda}, "
                 f"lambda_busy={self.curation_lambda_busy}, "
-                f"platform_beta={self.platform_beta})")
+                f"platform_beta={self.platform_beta}, "
+                f"gamma={self.customer_price_sensitivity}, "
+                f"feed={self.feed_policy}, feed_lambda={self.feed_lambda}, "
+                f"feed_weights={self.feed_position_weights})")
 
 class ExperimentConfig:
     def __init__(self, simulation_duration, num_replications, operational_master_seed, 

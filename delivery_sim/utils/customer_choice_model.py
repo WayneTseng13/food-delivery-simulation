@@ -55,48 +55,83 @@ from delivery_sim.utils.location_utils import calculate_distance
 
 
 class CustomerChoiceModel:
+    """
+    Extensions for the feed model (Dec 2026), both off by default:
 
-    def __init__(self, beta, b, selection_stream):
+    price_sensitivity (gamma >= 0, per $): utility gets -gamma * restaurant.price.
+        gamma is the NET price coefficient (price disliked minus the quality it
+        buys). With gamma = 0 the price term is skipped entirely, so the
+        distance-only model is reproduced bit-for-bit.
+
+    display_weights ({restaurant_id: w > 0}): multiplies a restaurant's odds by w,
+        i.e. utility gets + ln w. Used for feed position effects. Restaurants not
+        in the dict get w = 1. With display_weights=None nothing is added.
+    """
+
+    def __init__(self, beta, b, selection_stream, price_sensitivity=0.0):
         if beta < 0:
             raise ValueError(f"beta (distance sensitivity) must be >= 0, got {beta}.")
         if b < 0:
             raise ValueError(f"b (recommendation boost) must be >= 0, got {b}.")
+        if price_sensitivity < 0:
+            raise ValueError(f"price_sensitivity (gamma) must be >= 0, got {price_sensitivity}.")
         self.beta = beta
         self.b = b
         self.selection_stream = selection_stream
+        self.price_sensitivity = price_sensitivity
 
-    def choice_probabilities(self, customer_location, restaurants, boost_id):
+    def utilities(self, customer_location, restaurants, boost_id=None, display_weights=None):
+        """Deterministic utilities, aligned to `restaurants`. Consumes no randomness."""
+        utilities = []
+        for r in restaurants:
+            u = -self.beta * calculate_distance(r.location, customer_location)
+            if self.price_sensitivity != 0.0:
+                if r.price is None:
+                    raise ValueError(
+                        f"price_sensitivity={self.price_sensitivity} but restaurant "
+                        f"{r.restaurant_id} has no price. Assign prices first "
+                        f"(delivery_sim.utils.restaurant_pricing).")
+                u -= self.price_sensitivity * r.price
+            if boost_id is not None and r.restaurant_id == boost_id:
+                u += self.b
+            if display_weights is not None:
+                w = display_weights.get(r.restaurant_id, 1.0)
+                if w <= 0:
+                    raise ValueError(f"display weight must be > 0, got {w}")
+                if w != 1.0:
+                    u += math.log(w)
+            utilities.append(u)
+        return utilities
+
+    def choice_probabilities(self, customer_location, restaurants, boost_id, display_weights=None):
         """
         Softmax probability vector over `restaurants`, aligned to their order.
 
         boost_id is the restaurant_id of the slotted restaurant (b applied), or
-        None when nothing is slotted (Policy U). Pure function of its arguments:
-        consumes no randomness, so it is safe to call for offline calibration and
-        diagnostics without perturbing any RNG stream.
+        None when nothing is slotted (Policy U). display_weights optionally
+        multiplies restaurants' odds (feed positions). Pure function of its
+        arguments: consumes no randomness, so it is safe to call for offline
+        calibration and diagnostics without perturbing any RNG stream.
         """
         # Linear utilities. Numerically stabilized by subtracting the max before
         # exponentiating (shifts cancel in the normalization).
-        utilities = []
-        for r in restaurants:
-            u = -self.beta * calculate_distance(r.location, customer_location)
-            if boost_id is not None and r.restaurant_id == boost_id:
-                u += self.b
-            utilities.append(u)
+        utilities = self.utilities(customer_location, restaurants, boost_id, display_weights)
 
         u_max = max(utilities)
         weights = [math.exp(u - u_max) for u in utilities]
         total = sum(weights)
         return [w / total for w in weights]
 
-    def select(self, customer_location, restaurants, boost_id):
+    def select(self, customer_location, restaurants, boost_id, display_weights=None):
         """
         Sample one restaurant from the softmax, consuming exactly one draw from
         the selection stream. Returns the chosen Restaurant.
 
         This single draw replaces BOTH the old uniform restaurant draw (U) and
         the old compliance-coin-plus-uniform-fallback (curated). One arrival ->
-        one draw on the selection stream, every policy.
+        one draw on the selection stream, every policy (feed policies included).
         """
-        probs = self.choice_probabilities(customer_location, restaurants, boost_id)
+        probs = self.choice_probabilities(customer_location, restaurants, boost_id,
+                                          display_weights)
         idx = self.selection_stream.choice(len(restaurants), p=probs)
         return restaurants[idx]
