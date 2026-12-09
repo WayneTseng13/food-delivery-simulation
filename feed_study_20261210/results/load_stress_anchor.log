@@ -1,0 +1,6 @@
+duration 6000, warmup 1000, windows [(1000, 2667), (2667, 4333), (4333, 6000)]
+[231s]  (14.0, 'customer_first', None)   slope +0.0049  backlog_end   48.5  undeliv 0.012  assign w1/w2/w3   35.9/  41.5/  31.8  unasg w3 0.028  fulfil   48.7  util 0.997  leg 2.487  price 17.15
+[360s]  (14.0, 'none', None)             slope +0.0095  backlog_end   71.0  undeliv 0.016  assign w1/w2/w3   47.6/  53.2/  38.0  unasg w3 0.037  fulfil   59.0  util 0.998  leg 2.756  price 17.44
+[381s]  (15.0, 'customer_first', None)   slope +0.0102  backlog_end   63.0  undeliv 0.015  assign w1/w2/w3   47.8/  56.3/  42.2  unasg w3 0.032  fulfil   60.0  util 0.997  leg 2.487  price 17.15
+[755s]  (15.0, 'none', None)             slope +0.0188  backlog_end  113.8  undeliv 0.025  assign w1/w2/w3   61.7/  65.2/  47.3  unasg w3 0.048  fulfil   69.6  util 0.998  leg 2.756  price 17.44
+done in 987s

@@ -54,6 +54,28 @@ python feed_analysis.py 100                      # tables + figures in results/
 python feed_robustness_price_seed.py 50          # about 7 min
 ```
 
+## Follow-up experiments (Dec 10, second commit)
+
+Study scripts only; no change to `delivery_sim/`.
+
+| File | Purpose |
+|---|---|
+| `feed_load_stress.py` | Load stress test. `probe` mode: a few reps at several ratios to find where the system stops being stable. `study` mode: 8 feed policies at a chosen ratio. `anchor` mode: no-position-effect and customer-first at other ratios, for the supply-equivalence comparison. Run length and warm-up are set with `STRESS_DURATION` / `STRESS_WARMUP` (6000 / 1000 used). Adds stability diagnostics: backlog growth, backlog at the end, undelivered share, throughput. |
+| `feed_load_stress_analysis.py` | Paired comparisons at ratio 16 and the supply-equivalence estimate. |
+| `feed_price_sweep.py` | Price-sensitivity sweep: 50 / 73 / 85 / 95% choose the $10-cheaper option; beta recalibrated to 40% nearest at each level. `offline` and `sim` modes. The 73% level reuses replications 1-20 of the main study (identical seeds). |
+| `feed_price_sweep_analysis.py` | Paired comparisons by price level and load. |
+
+```bash
+cd feed_study_20261210
+STRESS_DURATION=6000 STRESS_WARMUP=1000 python feed_load_stress.py probe 3 12 14 16 18   # about 12 min
+STRESS_DURATION=6000 STRESS_WARMUP=1000 python feed_load_stress.py study 20 16           # about 65 min
+STRESS_DURATION=6000 STRESS_WARMUP=1000 python feed_load_stress.py anchor 20 14 15       # about 17 min
+python feed_load_stress_analysis.py
+python feed_price_sweep.py offline
+python feed_price_sweep.py sim 20                                                        # about 9 min
+python feed_price_sweep_analysis.py
+```
+
 ## Applying these changes to your own clone
 
 Either file applies on top of `choice-aware-curation` at `9ba7eed`:

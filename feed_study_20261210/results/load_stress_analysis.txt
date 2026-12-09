@@ -1,0 +1,53 @@
+LOAD STRESS TEST: 6000-min runs, warm-up 1000, 20 paired reps, demand 1 order/min
+
+LEVELS (means; ± 95% CI for slope)
+  (14.0, 'none', None)           slope +0.0095±0.0050  growing reps 0.65  backlog_end   71.0  undelivered 0.016  thru 0.9795/min  leg 2.756  pickup  6.53  price 17.44  fulfil*   59.0
+  (14.0, 'customer_first', None) slope +0.0049±0.0039  growing reps 0.45  backlog_end   48.5  undelivered 0.012  thru 0.9840/min  leg 2.487  pickup  6.69  price 17.15  fulfil*   48.7
+  (15.0, 'none', None)           slope +0.0188±0.0063  growing reps 0.80  backlog_end  113.8  undelivered 0.025  thru 0.9714/min  leg 2.756  pickup  6.06  price 17.44  fulfil*   69.6
+  (15.0, 'customer_first', None) slope +0.0102±0.0049  growing reps 0.75  backlog_end   63.0  undelivered 0.015  thru 0.9808/min  leg 2.487  pickup  6.24  price 17.15  fulfil*   60.0
+  (16.0, 'aware', 0.0)           slope +0.0171±0.0063  growing reps 0.80  backlog_end  114.5  undelivered 0.025  thru 0.9714/min  leg 2.451  pickup  5.84  price 17.53  fulfil*   66.7
+  (16.0, 'aware', 0.15)          slope +0.0180±0.0061  growing reps 0.80  backlog_end  118.3  undelivered 0.025  thru 0.9706/min  leg 2.478  pickup  5.79  price 17.83  fulfil*   68.7
+  (16.0, 'aware', 1000.0)        slope +0.0212±0.0068  growing reps 0.85  backlog_end  140.2  undelivered 0.029  thru 0.9666/min  leg 2.576  pickup  5.70  price 18.14  fulfil*   71.6
+  (16.0, 'customer_first', None) slope +0.0191±0.0070  growing reps 0.80  backlog_end  124.5  undelivered 0.027  thru 0.9693/min  leg 2.487  pickup  5.84  price 17.15  fulfil*   70.3
+  (16.0, 'greedy', 0.0)          slope +0.0171±0.0063  growing reps 0.80  backlog_end  114.5  undelivered 0.025  thru 0.9714/min  leg 2.460  pickup  5.81  price 17.58  fulfil*   68.4
+  (16.0, 'greedy', 1000.0)       slope +0.0204±0.0069  growing reps 0.80  backlog_end  134.1  undelivered 0.028  thru 0.9677/min  leg 2.581  pickup  5.68  price 18.08  fulfil*   71.6
+  (16.0, 'none', None)           slope +0.0328±0.0082  growing reps 0.95  backlog_end  206.1  undelivered 0.041  thru 0.9546/min  leg 2.756  pickup  5.65  price 17.44  fulfil*   78.1
+  (16.0, 'random', None)         slope +0.0271±0.0078  growing reps 0.90  backlog_end  170.8  undelivered 0.035  thru 0.9609/min  leg 2.659  pickup  5.69  price 17.37  fulfil*   75.5
+  (* survivor average over delivered orders; not a steady-state quantity when slope > 0)
+
+PAIRED DIFFERENCES AT RATIO 16 (row minus reference)
+  vs none
+    ('aware', 0.0)         backlog_slope -0.0157±0.0032  backlog_end -91.5±15.7  undelivered -0.017±0.003  delivered_per_min +0.0168±0.0027  revenue +0.09±0.03
+    ('aware', 0.15)        backlog_slope -0.0147±0.0034  backlog_end -87.8±16.3  undelivered -0.016±0.003  delivered_per_min +0.0160±0.0029  revenue +0.39±0.03
+    ('aware', 1000.0)      backlog_slope -0.0116±0.0023  backlog_end -65.9±11.0  undelivered -0.012±0.002  delivered_per_min +0.0121±0.0019  revenue +0.69±0.02
+    ('customer_first', None) backlog_slope -0.0137±0.0028  backlog_end -81.6±15.0  undelivered -0.015±0.002  delivered_per_min +0.0148±0.0025  revenue -0.29±0.03
+    ('greedy', 0.0)        backlog_slope -0.0157±0.0035  backlog_end -91.5±17.6  undelivered -0.017±0.003  delivered_per_min +0.0168±0.0029  revenue +0.14±0.03
+    ('greedy', 1000.0)     backlog_slope -0.0124±0.0025  backlog_end -72.0±13.4  undelivered -0.013±0.002  delivered_per_min +0.0131±0.0024  revenue +0.64±0.03
+    ('random', None)       backlog_slope -0.0057±0.0022  backlog_end -35.2±11.3  undelivered -0.006±0.002  delivered_per_min +0.0063±0.0020  revenue -0.07±0.03
+  vs random
+    ('aware', 0.0)         backlog_slope -0.0100±0.0022  backlog_end -56.3±12.7  undelivered -0.011±0.002  delivered_per_min +0.0105±0.0021  revenue +0.16±0.03
+    ('aware', 0.15)        backlog_slope -0.0091±0.0026  backlog_end -52.5±12.7  undelivered -0.010±0.002  delivered_per_min +0.0097±0.0023  revenue +0.46±0.03
+    ('aware', 1000.0)      backlog_slope -0.0059±0.0016  backlog_end -30.7±9.4  undelivered -0.006±0.002  delivered_per_min +0.0058±0.0016  revenue +0.76±0.03
+    ('customer_first', None) backlog_slope -0.0080±0.0023  backlog_end -46.4±12.5  undelivered -0.009±0.002  delivered_per_min +0.0085±0.0021  revenue -0.22±0.03
+    ('greedy', 0.0)        backlog_slope -0.0100±0.0026  backlog_end -56.4±14.4  undelivered -0.011±0.002  delivered_per_min +0.0105±0.0024  revenue +0.21±0.03
+    ('greedy', 1000.0)     backlog_slope -0.0067±0.0015  backlog_end -36.8±9.7  undelivered -0.007±0.002  delivered_per_min +0.0068±0.0016  revenue +0.71±0.03
+    ('none', None)         backlog_slope +0.0057±0.0022  backlog_end +35.2±11.3  undelivered +0.006±0.002  delivered_per_min -0.0063±0.0020  revenue +0.07±0.03
+  vs customer_first
+    ('aware', 0.0)         backlog_slope -0.0020±0.0012  backlog_end -9.9±4.7  undelivered -0.002±0.001  delivered_per_min +0.0020±0.0008  revenue +0.38±0.02
+    ('aware', 0.15)        backlog_slope -0.0011±0.0014  backlog_end -6.2±5.4  undelivered -0.001±0.001  delivered_per_min +0.0013±0.0011  revenue +0.68±0.02
+    ('aware', 1000.0)      backlog_slope +0.0021±0.0016  backlog_end +15.7±7.8  undelivered +0.003±0.001  delivered_per_min -0.0027±0.0013  revenue +0.99±0.03
+    ('greedy', 0.0)        backlog_slope -0.0020±0.0015  backlog_end -9.9±5.7  undelivered -0.002±0.001  delivered_per_min +0.0020±0.0011  revenue +0.43±0.02
+    ('greedy', 1000.0)     backlog_slope +0.0013±0.0013  backlog_end +9.6±6.3  undelivered +0.002±0.001  delivered_per_min -0.0017±0.0012  revenue +0.93±0.03
+    ('none', None)         backlog_slope +0.0137±0.0028  backlog_end +81.6±15.0  undelivered +0.015±0.002  delivered_per_min -0.0148±0.0025  revenue +0.29±0.03
+    ('random', None)       backlog_slope +0.0080±0.0023  backlog_end +46.4±12.5  undelivered +0.009±0.002  delivered_per_min -0.0085±0.0021  revenue +0.22±0.03
+
+SUPPLY EQUIVALENCE: ratio at which the no-position-effect system has the same backlog slope
+  none slope by ratio: 14: +0.0095  15: +0.0188  16: +0.0328
+  ('aware', 0.0)         slope +0.0171 ~ none at ratio 14.82  (= +8.0% driver supply)
+  ('aware', 0.15)        slope +0.0180 ~ none at ratio 14.92  (= +7.3% driver supply)
+  ('aware', 1000.0)      slope +0.0212 ~ none at ratio 15.17  (= +5.5% driver supply)
+  ('customer_first', None) slope +0.0191 ~ none at ratio 15.02  (= +6.5% driver supply)
+  ('greedy', 0.0)        slope +0.0171 ~ none at ratio 14.82  (= +8.0% driver supply)
+  ('greedy', 1000.0)     slope +0.0204 ~ none at ratio 15.12  (= +5.9% driver supply)
+  ('none', None)         slope +0.0328 ~ none at ratio 16.00  (= +0.0% driver supply)
+  ('random', None)       slope +0.0271 ~ none at ratio 15.59  (= +2.6% driver supply)

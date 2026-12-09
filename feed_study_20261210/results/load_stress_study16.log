@@ -1,0 +1,10 @@
+duration 6000, warmup 1000, windows [(1000, 2667), (2667, 4333), (4333, 6000)]
+[1146s]  (16.0, 'random', None)           slope +0.0271  backlog_end  170.8  undeliv 0.035  assign w1/w2/w3   70.0/  72.9/  50.1  unasg w3 0.067  fulfil   75.5  util 0.998  leg 2.659  price 17.37
+[1485s]  (16.0, 'none', None)             slope +0.0328  backlog_end  206.1  undeliv 0.041  assign w1/w2/w3   74.4/  75.2/  50.9  unasg w3 0.076  fulfil   78.1  util 0.998  leg 2.756  price 17.44
+[756s]  (16.0, 'customer_first', None)   slope +0.0191  backlog_end  124.5  undeliv 0.027  assign w1/w2/w3   63.1/  67.7/  47.0  unasg w3 0.056  fulfil   70.3  util 0.998  leg 2.487  price 17.15
+[671s]  (16.0, 'greedy', 0.0)            slope +0.0171  backlog_end  114.5  undeliv 0.025  assign w1/w2/w3   61.8/  65.1/  45.3  unasg w3 0.051  fulfil   68.4  util 0.998  leg 2.460  price 17.58
+[716s]  (16.0, 'aware', 0.0)             slope +0.0171  backlog_end  114.5  undeliv 0.025  assign w1/w2/w3   58.5/  63.4/  45.5  unasg w3 0.051  fulfil   66.7  util 0.998  leg 2.451  price 17.53
+[802s]  (16.0, 'aware', 0.15)            slope +0.0180  backlog_end  118.3  undeliv 0.025  assign w1/w2/w3   61.6/  65.1/  46.3  unasg w3 0.052  fulfil   68.7  util 0.998  leg 2.478  price 17.83
+[890s]  (16.0, 'greedy', 1000.0)         slope +0.0204  backlog_end  134.1  undeliv 0.028  assign w1/w2/w3   65.1/  69.0/  47.5  unasg w3 0.057  fulfil   71.6  util 0.998  leg 2.581  price 18.08
+[895s]  (16.0, 'aware', 1000.0)          slope +0.0212  backlog_end  140.2  undeliv 0.029  assign w1/w2/w3   65.8/  68.4/  47.2  unasg w3 0.059  fulfil   71.6  util 0.998  leg 2.576  price 18.14
+done in 3852s
