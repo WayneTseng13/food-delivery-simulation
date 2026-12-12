@@ -54,7 +54,13 @@ class OperationalConfig:
                  customer_price_sensitivity=0.0,      # gamma (per $), net price coefficient, >= 0
                  feed_policy=None,                    # None | 'random' | 'customer_first' | 'greedy' | 'aware'
                  feed_lambda=0.0,                     # km of fleet travel one $ of price is worth
-                 feed_position_weights=(2.0, 1.5, 1.25, 1.125)):  # odds multipliers, positions 1..M
+                 feed_position_weights=(2.0, 1.5, 1.25, 1.125),  # odds multipliers, positions 1..M
+                 # Display control (Dec 2026). All off by default.
+                 outside_option_utility=None,         # u0: utility of not ordering; None = every customer orders
+                 assortment_policy=None,              # None | 'radius' | 'value'
+                 hidden_visibility=0.1,               # epsilon: odds multiplier of a restaurant NOT shown (0..1]
+                 assortment_radius=None,              # 'radius': show restaurants within this many km
+                 assortment_fleet_price=0.0):         # 'value': rho, $ of order value worth one fleet km
 
         # Arrival process parameters
         self.mean_order_inter_arrival_time = mean_order_inter_arrival_time
@@ -152,6 +158,28 @@ class OperationalConfig:
         self.feed_lambda = feed_lambda
         self.feed_position_weights = tuple(feed_position_weights)
 
+        # Display control (Dec 2026): outside option and assortment (which
+        # restaurants are shown). The assortment is a third display mechanism,
+        # alternative to the single slot and the ordered feed.
+        valid_assortments = {None, 'radius', 'value'}
+        if assortment_policy not in valid_assortments:
+            raise ValueError(f"Invalid assortment_policy: {assortment_policy!r}. "
+                             f"Must be one of {valid_assortments}.")
+        if assortment_policy is not None and (curation_policy is not None or feed_policy is not None):
+            raise ValueError("assortment_policy cannot be combined with curation_policy or "
+                             "feed_policy (alternative display models).")
+        if not (0.0 <= hidden_visibility <= 1.0):
+            raise ValueError(f"hidden_visibility must be in [0, 1], got {hidden_visibility}.")
+        if assortment_policy == 'radius' and (assortment_radius is None or assortment_radius <= 0):
+            raise ValueError("assortment_policy='radius' requires assortment_radius > 0.")
+        if assortment_fleet_price < 0.0:
+            raise ValueError(f"assortment_fleet_price must be >= 0, got {assortment_fleet_price}.")
+        self.outside_option_utility = outside_option_utility
+        self.assortment_policy = assortment_policy
+        self.hidden_visibility = hidden_visibility
+        self.assortment_radius = assortment_radius
+        self.assortment_fleet_price = assortment_fleet_price
+
     def __str__(self):
         return (f"OperationalConfig("
                 f"order_interval={self.mean_order_inter_arrival_time}min, "
@@ -169,7 +197,10 @@ class OperationalConfig:
                 f"platform_beta={self.platform_beta}, "
                 f"gamma={self.customer_price_sensitivity}, "
                 f"feed={self.feed_policy}, feed_lambda={self.feed_lambda}, "
-                f"feed_weights={self.feed_position_weights})")
+                f"feed_weights={self.feed_position_weights}, "
+                f"u0={self.outside_option_utility}, "
+                f"assortment={self.assortment_policy}, eps={self.hidden_visibility}, "
+                f"radius={self.assortment_radius}, rho={self.assortment_fleet_price})")
 
 class ExperimentConfig:
     def __init__(self, simulation_duration, num_replications, operational_master_seed, 

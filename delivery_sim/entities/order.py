@@ -16,7 +16,7 @@ class Order:
                 featuring_penalty=None, arrival_state=None,
                 origin_restaurant_id=None, curation_decision=None,
                 slotted_restaurant_id=None, restaurant_price=None,
-                feed_decision=None):
+                feed_decision=None, display_decision=None):
         """Initialize a new order with its basic properties."""
         self.logger = get_logger("entities.order")
 
@@ -83,6 +83,11 @@ class Order:
         # the feed's candidate set). None when no feed is active.
         self.restaurant_price = restaurant_price
         self.feed_decision = feed_decision
+
+        # Assortment control (Dec 2026): under an assortment policy, the
+        # AssortmentPolicy.show() record (which restaurants were shown, etc.).
+        # None when no assortment policy is active.
+        self.display_decision = display_decision
 
         # State and relationships
         self.state = OrderState.CREATED
