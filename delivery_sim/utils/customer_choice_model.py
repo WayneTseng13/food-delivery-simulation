@@ -66,9 +66,19 @@ class CustomerChoiceModel:
     display_weights ({restaurant_id: w > 0}): multiplies a restaurant's odds by w,
         i.e. utility gets + ln w. Used for feed position effects. Restaurants not
         in the dict get w = 1. With display_weights=None nothing is added.
+        A weight of exactly 0 is allowed only together with an outside option
+        or when at least one restaurant keeps a positive weight (a fully hidden
+        restaurant; see assortment_policy).
+
+    Extension for display control (Dec 2026), off by default:
+
+    outside_utility (u0, or None): the customer may also choose NOT to order,
+        an option with deterministic utility u0 (plus its own Gumbel noise).
+        select() then returns None when the customer leaves. With None, every
+        customer orders and the old code path runs unchanged (bit-for-bit).
     """
 
-    def __init__(self, beta, b, selection_stream, price_sensitivity=0.0):
+    def __init__(self, beta, b, selection_stream, price_sensitivity=0.0, outside_utility=None):
         if beta < 0:
             raise ValueError(f"beta (distance sensitivity) must be >= 0, got {beta}.")
         if b < 0:
@@ -79,6 +89,7 @@ class CustomerChoiceModel:
         self.b = b
         self.selection_stream = selection_stream
         self.price_sensitivity = price_sensitivity
+        self.outside_utility = outside_utility
 
     def utilities(self, customer_location, restaurants, boost_id=None, display_weights=None):
         """Deterministic utilities, aligned to `restaurants`. Consumes no randomness."""
@@ -96,9 +107,11 @@ class CustomerChoiceModel:
                 u += self.b
             if display_weights is not None:
                 w = display_weights.get(r.restaurant_id, 1.0)
-                if w <= 0:
-                    raise ValueError(f"display weight must be > 0, got {w}")
-                if w != 1.0:
+                if w < 0:
+                    raise ValueError(f"display weight must be >= 0, got {w}")
+                if w == 0.0:
+                    u = float('-inf')        # fully hidden: cannot be chosen
+                elif w != 1.0:
                     u += math.log(w)
             utilities.append(u)
         return utilities
@@ -122,6 +135,22 @@ class CustomerChoiceModel:
         total = sum(weights)
         return [w / total for w in weights]
 
+    def choice_probabilities_with_outside(self, customer_location, restaurants, boost_id=None,
+                                          display_weights=None):
+        """
+        (probabilities over `restaurants`, probability of not ordering). Requires
+        outside_utility to be set. Pure function; consumes no randomness.
+        """
+        if self.outside_utility is None:
+            raise ValueError("choice_probabilities_with_outside requires outside_utility.")
+        utilities = self.utilities(customer_location, restaurants, boost_id, display_weights)
+        u0 = self.outside_utility
+        u_max = max(max(utilities), u0)
+        weights = [math.exp(u - u_max) for u in utilities]
+        w0 = math.exp(u0 - u_max)
+        total = sum(weights) + w0
+        return [w / total for w in weights], w0 / total
+
     def select(self, customer_location, restaurants, boost_id, display_weights=None):
         """
         Sample one restaurant from the softmax, consuming exactly one draw from
@@ -131,6 +160,13 @@ class CustomerChoiceModel:
         the old compliance-coin-plus-uniform-fallback (curated). One arrival ->
         one draw on the selection stream, every policy (feed policies included).
         """
+        if self.outside_utility is not None:
+            # One draw over the restaurants plus the outside option (last index).
+            # Returns None when the customer leaves without ordering.
+            probs, p0 = self.choice_probabilities_with_outside(
+                customer_location, restaurants, boost_id, display_weights)
+            idx = self.selection_stream.choice(len(restaurants) + 1, p=probs + [p0])
+            return None if idx == len(restaurants) else restaurants[idx]
         probs = self.choice_probabilities(customer_location, restaurants, boost_id,
                                           display_weights)
         idx = self.selection_stream.choice(len(restaurants), p=probs)

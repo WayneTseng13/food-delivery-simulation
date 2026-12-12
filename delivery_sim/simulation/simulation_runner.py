@@ -34,6 +34,7 @@ from delivery_sim.utils.priority_scoring import PriorityScorer
 from delivery_sim.event_collectors.collector_registry import EventCollectorRegistry
 from delivery_sim.utils.curation_policy import CurationPolicy
 from delivery_sim.utils.feed_policy import FeedPolicy
+from delivery_sim.utils.assortment_policy import AssortmentPolicy
 
 class SimulationRunner:
     """
@@ -247,6 +248,16 @@ class SimulationRunner:
         else:
             feed_policy = None
 
+        # Assortment policy (Dec 2026): which restaurants are shown.
+        if getattr(self.config, 'assortment_policy', None) is not None:
+            assortment_policy = AssortmentPolicy(
+                restaurant_repository=self.restaurant_repository,
+                driver_repository=self.driver_repository,
+                config=self.config,
+            )
+        else:
+            assortment_policy = None
+
         policy_label = (
             type(curation_policy).__name__
             if curation_policy is not None
@@ -267,6 +278,7 @@ class SimulationRunner:
                 operational_rng_manager=self.operational_rng,
                 curation_policy=curation_policy,                   # NEW
                 feed_policy=feed_policy,
+                assortment_policy=assortment_policy,
             ),
 
             'driver_arrival': DriverArrivalService(
@@ -387,6 +399,7 @@ class SimulationRunner:
             'simulation_duration': self.env.now,   # actual end time (not config's nominal)
             'featured_restaurant_id': self.config.featured_restaurant_id,
             'feed_policy': getattr(self.config, 'feed_policy', None),
+            'assortment_policy': getattr(self.config, 'assortment_policy', None),
             # future: 'featured_tau', 'curation_policy', ... one line each
         }
 
@@ -396,4 +409,6 @@ class SimulationRunner:
             'system_snapshots': system_snapshots,
             'event_records': self.event_collector_registry.get_all_records(),
             'run_context': run_context,            # replaces the flat scalars
+            # Customers who left without ordering (outside option; empty otherwise).
+            'lost_arrivals': self.services['order_arrival'].lost_arrivals,
         }
