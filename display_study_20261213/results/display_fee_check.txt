@@ -1,0 +1,9 @@
+f= 0.0 rho=0.0: shown  6.1, conversion 0.827 (full 0.900), revenue/arrival  17.47 (full  15.64, +11.7%), fleet km/arrival 2.14
+f= 0.0 rho=2.0: shown  3.6, conversion 0.812 (full 0.900), revenue/arrival  17.16 (full  15.64, +9.7%), fleet km/arrival 1.77
+f= 0.0 rho=4.0: shown  2.1, conversion 0.802 (full 0.900), revenue/arrival  16.60 (full  15.64, +6.2%), fleet km/arrival 1.58
+f= 5.0 rho=0.0: shown  6.5, conversion 0.839 (full 0.900), revenue/arrival  21.63 (full  20.14, +7.4%), fleet km/arrival 2.18
+f= 5.0 rho=2.0: shown  3.9, conversion 0.823 (full 0.900), revenue/arrival  21.33 (full  20.14, +5.9%), fleet km/arrival 1.82
+f= 5.0 rho=4.0: shown  2.3, conversion 0.812 (full 0.900), revenue/arrival  20.69 (full  20.14, +2.8%), fleet km/arrival 1.59
+f=10.0 rho=0.0: shown  6.9, conversion 0.850 (full 0.900), revenue/arrival  25.86 (full  24.64, +5.0%), fleet km/arrival 2.21
+f=10.0 rho=2.0: shown  4.3, conversion 0.835 (full 0.900), revenue/arrival  25.51 (full  24.64, +3.6%), fleet km/arrival 1.84
+f=10.0 rho=4.0: shown  2.5, conversion 0.824 (full 0.900), revenue/arrival  24.87 (full  24.64, +0.9%), fleet km/arrival 1.62

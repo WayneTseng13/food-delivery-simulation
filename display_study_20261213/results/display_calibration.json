@@ -1,0 +1,1957 @@
+{
+ "beta": 0.6088158499740759,
+ "gamma": 0.0995,
+ "u0": {
+  "0.8": -3.3381573287166306,
+  "0.9": -4.1753289000294505,
+  "0.95": -4.9363789555827875
+ },
+ "levers": {
+  "conv0.8_eps0.0": {
+   "full": {
+    "conversion": 0.8000000000000002,
+    "leg_per_order": 2.7012781399019747,
+    "price_per_order": 17.310738468197567,
+    "revenue_per_arrival": 13.848590774558057,
+    "fleet_km_per_arrival": 2.1610225119215802,
+    "cust_util_km": -2.718761582350376
+   },
+   "order_random": {
+    "conversion": 0.8470540540177295,
+    "leg_per_order": 2.6120855208323595,
+    "price_per_order": 17.252151443781308,
+    "revenue_per_arrival": 14.613504820982783,
+    "fleet_km_per_arrival": 2.2125776298620625,
+    "cust_util_km": -2.7669757275645286,
+    "moved_share": 0.07121550528816449
+   },
+   "order_customer_first": {
+    "conversion": 0.8631754455958648,
+    "leg_per_order": 2.4461090742654688,
+    "price_per_order": 17.03113811743281,
+    "revenue_per_arrival": 14.700860233519785,
+    "fleet_km_per_arrival": 2.1114212901551843,
+    "cust_util_km": -2.783430078438684,
+    "moved_share": 0.08658397690433917
+   },
+   "order_fleet": {
+    "conversion": 0.8607775428123888,
+    "leg_per_order": 2.410713736159773,
+    "price_per_order": 17.420799815744516,
+    "revenue_per_arrival": 14.99543325922308,
+    "fleet_km_per_arrival": 2.075088246235683,
+    "cust_util_km": -2.7839077924448348,
+    "moved_share": 0.0878066136317108
+   },
+   "order_revenue": {
+    "conversion": 0.8473385385386356,
+    "leg_per_order": 2.5265684439594156,
+    "price_per_order": 18.05708776164528,
+    "revenue_per_arrival": 15.300466354216397,
+    "fleet_km_per_arrival": 2.140858812822406,
+    "cust_util_km": -2.7733428892612566,
+    "moved_share": 0.08398918610636814
+   },
+   "radius_1.5": {
+    "conversion": 0.6066478636951353,
+    "leg_per_order": 1.4288403806426608,
+    "price_per_order": 18.8976799475449,
+    "revenue_per_arrival": 11.464237168972511,
+    "fleet_km_per_arrival": 0.8668029644782141,
+    "cust_util_km": -3.7914342841507898,
+    "moved_share": 0.451612895862498,
+    "num_shown": 1.1129
+   },
+   "radius_2.0": {
+    "conversion": 0.6288372204760486,
+    "leg_per_order": 1.4675095700063874,
+    "price_per_order": 18.78979274773659,
+    "revenue_per_arrival": 11.815721044807695,
+    "fleet_km_per_arrival": 0.9228246390248179,
+    "cust_util_km": -3.677458386144463,
+    "moved_share": 0.41360065648943767,
+    "num_shown": 1.2926
+   },
+   "radius_2.5": {
+    "conversion": 0.6691595760841205,
+    "leg_per_order": 1.5762203048312027,
+    "price_per_order": 18.408293420725958,
+    "revenue_per_arrival": 12.318085821845086,
+    "fleet_km_per_arrival": 1.0547429109960307,
+    "cust_util_km": -3.477658855781192,
+    "moved_share": 0.348137013850133,
+    "num_shown": 1.6531
+   },
+   "radius_3.0": {
+    "conversion": 0.7086294265205395,
+    "leg_per_order": 1.739705318384611,
+    "price_per_order": 18.007689515507195,
+    "revenue_per_arrival": 12.760778694333796,
+    "fleet_km_per_arrival": 1.2328063820816195,
+    "cust_util_km": -3.2746880322767966,
+    "moved_share": 0.27410224176700676,
+    "num_shown": 2.1563
+   },
+   "radius_3.5": {
+    "conversion": 0.7372597008851725,
+    "leg_per_order": 1.907154438420824,
+    "price_per_order": 17.77363212564091,
+    "revenue_per_arrival": 13.103782704593108,
+    "fleet_km_per_arrival": 1.4060681108119657,
+    "cust_util_km": -3.117152945052588,
+    "moved_share": 0.20870914930569942,
+    "num_shown": 2.7367
+   },
+   "radius_4.0": {
+    "conversion": 0.7575193341100185,
+    "leg_per_order": 2.0559844483751197,
+    "price_per_order": 17.620073783776462,
+    "revenue_per_arrival": 13.34754655965574,
+    "fleet_km_per_arrival": 1.5574479702736743,
+    "cust_util_km": -2.999559419530913,
+    "moved_share": 0.15376971792524452,
+    "num_shown": 3.3681
+   },
+   "radius_5.0": {
+    "conversion": 0.778917230486021,
+    "leg_per_order": 2.2875956028357733,
+    "price_per_order": 17.477575572241047,
+    "revenue_per_arrival": 13.613584760340132,
+    "fleet_km_per_arrival": 1.7818476314328404,
+    "cust_util_km": -2.8616745683076665,
+    "moved_share": 0.08215773643430753,
+    "num_shown": 4.675
+   },
+   "radius_6.0": {
+    "conversion": 0.7893321812739647,
+    "leg_per_order": 2.45764114699645,
+    "price_per_order": 17.418360627286535,
+    "revenue_per_arrival": 13.748872588152624,
+    "fleet_km_per_arrival": 1.939895247347356,
+    "cust_util_km": -2.788904620089638,
+    "moved_share": 0.041302884739024624,
+    "num_shown": 6.0048
+   },
+   "radius_8.0": {
+    "conversion": 0.7977055584400025,
+    "leg_per_order": 2.6390383402885993,
+    "price_per_order": 17.344850289932417,
+    "revenue_per_arrival": 13.836083486588777,
+    "fleet_km_per_arrival": 2.105175552984494,
+    "cust_util_km": -2.73232507892012,
+    "moved_share": 0.008162639075273412,
+    "num_shown": 8.363
+   },
+   "radius_15.0": {
+    "conversion": 0.8000000000000002,
+    "leg_per_order": 2.7012781399019747,
+    "price_per_order": 17.310738468197567,
+    "revenue_per_arrival": 13.848590774558057,
+    "fleet_km_per_arrival": 2.1610225119215802,
+    "cust_util_km": -2.718761582350376,
+    "moved_share": 0.0,
+    "num_shown": 10.0
+   },
+   "value_0.0": {
+    "conversion": 0.715760038381354,
+    "leg_per_order": 2.5704622773239594,
+    "price_per_order": 20.591262759244476,
+    "revenue_per_arrival": 14.738403022877371,
+    "fleet_km_per_arrival": 1.83983417827522,
+    "cust_util_km": -3.3707053098069335,
+    "moved_share": 0.29402973029841994,
+    "num_shown": 7.3486
+   },
+   "value_1.0": {
+    "conversion": 0.6915463779607541,
+    "leg_per_order": 2.3266130128317575,
+    "price_per_order": 21.12415171623718,
+    "revenue_per_arrival": 14.608330606857269,
+    "fleet_km_per_arrival": 1.6089608019401596,
+    "cust_util_km": -3.493137147362023,
+    "moved_share": 0.3393240137774032,
+    "num_shown": 6.0176
+   },
+   "value_2.0": {
+    "conversion": 0.6679124566840646,
+    "leg_per_order": 2.058047376004837,
+    "price_per_order": 21.35660793485175,
+    "revenue_per_arrival": 14.26434447220522,
+    "fleet_km_per_arrival": 1.3745954788795833,
+    "cust_util_km": -3.588730913728283,
+    "moved_share": 0.3771727400973667,
+    "num_shown": 4.3578
+   },
+   "value_3.0": {
+    "conversion": 0.6427814646164669,
+    "leg_per_order": 1.8471885731763291,
+    "price_per_order": 21.471034399340446,
+    "revenue_per_arrival": 13.801182938038595,
+    "fleet_km_per_arrival": 1.1873385764890827,
+    "cust_util_km": -3.6754316049008207,
+    "moved_share": 0.40920403518258813,
+    "num_shown": 2.9555
+   },
+   "value_4.0": {
+    "conversion": 0.6258321421617224,
+    "leg_per_order": 1.7063104595350485,
+    "price_per_order": 21.390685971694552,
+    "revenue_per_arrival": 13.386978823974307,
+    "fleet_km_per_arrival": 1.0678639300837725,
+    "cust_util_km": -3.7394039681783653,
+    "moved_share": 0.4293718286212724,
+    "num_shown": 2.2772
+   },
+   "value_6.0": {
+    "conversion": 0.5894249324596267,
+    "leg_per_order": 1.5337188134362052,
+    "price_per_order": 21.34934796842752,
+    "revenue_per_arrival": 12.583837984347458,
+    "fleet_km_per_arrival": 0.9040121080216941,
+    "cust_util_km": -3.879337518781473,
+    "moved_share": 0.4735258176542695,
+    "num_shown": 1.6089
+   },
+   "value_8.0": {
+    "conversion": 0.5648981864858577,
+    "leg_per_order": 1.4598390193772854,
+    "price_per_order": 21.290672090518626,
+    "revenue_per_arrival": 12.027062052999035,
+    "fleet_km_per_arrival": 0.8246604146075213,
+    "cust_util_km": -3.9732532984611333,
+    "moved_share": 0.5002312442641079,
+    "num_shown": 1.308
+   }
+  },
+  "conv0.8_eps0.1": {
+   "full": {
+    "conversion": 0.8000000000000002,
+    "leg_per_order": 2.7012781399019747,
+    "price_per_order": 17.310738468197567,
+    "revenue_per_arrival": 13.848590774558057,
+    "fleet_km_per_arrival": 2.1610225119215802,
+    "cust_util_km": -2.718761582350376
+   },
+   "order_random": {
+    "conversion": 0.8470540540177295,
+    "leg_per_order": 2.6120855208323595,
+    "price_per_order": 17.252151443781308,
+    "revenue_per_arrival": 14.613504820982783,
+    "fleet_km_per_arrival": 2.2125776298620625,
+    "cust_util_km": -2.7669757275645286,
+    "moved_share": 0.07121550528816449
+   },
+   "order_customer_first": {
+    "conversion": 0.8631754455958648,
+    "leg_per_order": 2.4461090742654688,
+    "price_per_order": 17.03113811743281,
+    "revenue_per_arrival": 14.700860233519785,
+    "fleet_km_per_arrival": 2.1114212901551843,
+    "cust_util_km": -2.783430078438684,
+    "moved_share": 0.08658397690433917
+   },
+   "order_fleet": {
+    "conversion": 0.8607775428123888,
+    "leg_per_order": 2.410713736159773,
+    "price_per_order": 17.420799815744516,
+    "revenue_per_arrival": 14.99543325922308,
+    "fleet_km_per_arrival": 2.075088246235683,
+    "cust_util_km": -2.7839077924448348,
+    "moved_share": 0.0878066136317108
+   },
+   "order_revenue": {
+    "conversion": 0.8473385385386356,
+    "leg_per_order": 2.5265684439594156,
+    "price_per_order": 18.05708776164528,
+    "revenue_per_arrival": 15.300466354216397,
+    "fleet_km_per_arrival": 2.140858812822406,
+    "cust_util_km": -2.7733428892612566,
+    "moved_share": 0.08398918610636814
+   },
+   "radius_1.5": {
+    "conversion": 0.6474976711555509,
+    "leg_per_order": 1.7254063161850888,
+    "price_per_order": 18.38511561168207,
+    "revenue_per_arrival": 11.904319542489702,
+    "fleet_km_per_arrival": 1.117196571526923,
+    "cust_util_km": -3.291410875992792,
+    "moved_share": 0.36140241286658875,
+    "num_shown": 1.1129
+   },
+   "radius_2.0": {
+    "conversion": 0.6635698002794855,
+    "leg_per_order": 1.7358836030661067,
+    "price_per_order": 18.34968936388805,
+    "revenue_per_arrival": 12.176299706385795,
+    "fleet_km_per_arrival": 1.1518799357950102,
+    "cust_util_km": -3.240177396734385,
+    "moved_share": 0.33457065768549005,
+    "num_shown": 1.2926
+   },
+   "radius_2.5": {
+    "conversion": 0.6927808428498089,
+    "leg_per_order": 1.7882559740023543,
+    "price_per_order": 18.132444396958572,
+    "revenue_per_arrival": 12.561810112252253,
+    "fleet_km_per_arrival": 1.238869480900557,
+    "cust_util_km": -3.1514791457740445,
+    "moved_share": 0.288896047154336,
+    "num_shown": 1.6531
+   },
+   "radius_3.0": {
+    "conversion": 0.722881350902755,
+    "leg_per_order": 1.8930247943648442,
+    "price_per_order": 17.86959646401729,
+    "revenue_per_arrival": 12.917598031995913,
+    "fleet_km_per_arrival": 1.3684323206428686,
+    "cust_util_km": -3.052118683759278,
+    "moved_share": 0.23346938417647717,
+    "num_shown": 2.1563
+   },
+   "radius_3.5": {
+    "conversion": 0.7458634767096278,
+    "leg_per_order": 2.017217307307554,
+    "price_per_order": 17.698589109219746,
+    "revenue_per_arrival": 13.200731205857796,
+    "fleet_km_per_arrival": 1.504568714107246,
+    "cust_util_km": -2.9668176334428566,
+    "moved_share": 0.18116202207493512,
+    "num_shown": 2.7367
+   },
+   "radius_4.0": {
+    "conversion": 0.7628241054425621,
+    "leg_per_order": 2.1372201605527863,
+    "price_per_order": 17.57593133618619,
+    "revenue_per_arrival": 13.407344098846126,
+    "fleet_km_per_arrival": 1.6303230571074883,
+    "cust_util_km": -2.8978668986005176,
+    "moved_share": 0.13509581343430804,
+    "num_shown": 3.3681
+   },
+   "radius_5.0": {
+    "conversion": 0.7812838138709419,
+    "leg_per_order": 2.3344835615576844,
+    "price_per_order": 17.457526428017523,
+    "revenue_per_arrival": 13.639282828434292,
+    "fleet_km_per_arrival": 1.8238942203928077,
+    "cust_util_km": -2.8121165915395956,
+    "moved_share": 0.07303939911655911,
+    "num_shown": 4.675
+   },
+   "radius_6.0": {
+    "conversion": 0.7904738633160896,
+    "leg_per_order": 2.4838032843107687,
+    "price_per_order": 17.406458954488063,
+    "revenue_per_arrival": 13.75935085640712,
+    "fleet_km_per_arrival": 1.963381577866325,
+    "cust_util_km": -2.7650780006735514,
+    "moved_share": 0.0369152643433395,
+    "num_shown": 6.0048
+   },
+   "radius_8.0": {
+    "conversion": 0.7979406818324757,
+    "leg_per_order": 2.645405481333988,
+    "price_per_order": 17.341330044504435,
+    "revenue_per_arrival": 13.837352719593863,
+    "fleet_km_per_arrival": 2.1108766534990107,
+    "cust_util_km": -2.727801977482051,
+    "moved_share": 0.007329127141821408,
+    "num_shown": 8.363
+   },
+   "radius_15.0": {
+    "conversion": 0.8000000000000002,
+    "leg_per_order": 2.7012781399019747,
+    "price_per_order": 17.310738468197567,
+    "revenue_per_arrival": 13.848590774558057,
+    "fleet_km_per_arrival": 2.1610225119215802,
+    "cust_util_km": -2.718761582350376,
+    "moved_share": 0.0,
+    "num_shown": 10.0
+   },
+   "value_0.0": {
+    "conversion": 0.7329696458529058,
+    "leg_per_order": 2.581693436575636,
+    "price_per_order": 19.898025751102473,
+    "revenue_per_arrival": 14.58464888795758,
+    "fleet_km_per_arrival": 1.8923029239076152,
+    "cust_util_km": -3.0793857119509083,
+    "moved_share": 0.23864617720427958,
+    "num_shown": 7.4108
+   },
+   "value_1.0": {
+    "conversion": 0.7157728018517308,
+    "leg_per_order": 2.3945468370831917,
+    "price_per_order": 20.235858564164765,
+    "revenue_per_arrival": 14.484277182347554,
+    "fleet_km_per_arrival": 1.713951498744236,
+    "cust_util_km": -3.134813898760835,
+    "moved_share": 0.2708867948867707,
+    "num_shown": 6.1463
+   },
+   "value_2.0": {
+    "conversion": 0.6982078795913957,
+    "leg_per_order": 2.175819964392087,
+    "price_per_order": 20.336710774728665,
+    "revenue_per_arrival": 14.199251707886791,
+    "fleet_km_per_arrival": 1.519174643710825,
+    "cust_util_km": -3.180129692933896,
+    "moved_share": 0.29861722294615456,
+    "num_shown": 4.4654
+   },
+   "value_3.0": {
+    "conversion": 0.6802395484178081,
+    "leg_per_order": 2.0228071261291003,
+    "price_per_order": 20.351846077597763,
+    "revenue_per_arrival": 13.844130585293842,
+    "fleet_km_per_arrival": 1.3759934060143835,
+    "cust_util_km": -3.217980293779205,
+    "moved_share": 0.32068011348370806,
+    "num_shown": 3.0965
+   },
+   "value_4.0": {
+    "conversion": 0.6693673671244923,
+    "leg_per_order": 1.925060566382427,
+    "price_per_order": 20.230654901395663,
+    "revenue_per_arrival": 13.54174020655142,
+    "fleet_km_per_arrival": 1.2885727228745891,
+    "cust_util_km": -3.2421979184228453,
+    "moved_share": 0.3334141583656334,
+    "num_shown": 2.4224
+   },
+   "value_6.0": {
+    "conversion": 0.6477256844490634,
+    "leg_per_order": 1.8155098808447967,
+    "price_per_order": 20.054535159474806,
+    "revenue_per_arrival": 12.989837512478625,
+    "fleet_km_per_arrival": 1.1759523801942333,
+    "cust_util_km": -3.293686569038947,
+    "moved_share": 0.36067139234980033,
+    "num_shown": 1.7497
+   },
+   "value_8.0": {
+    "conversion": 0.6337359083447792,
+    "leg_per_order": 1.7716497240618478,
+    "price_per_order": 19.91099468041464,
+    "revenue_per_arrival": 12.618312299840639,
+    "fleet_km_per_arrival": 1.1227580471471126,
+    "cust_util_km": -3.3265046726330576,
+    "moved_share": 0.3769316694795314,
+    "num_shown": 1.4283
+   }
+  },
+  "conv0.8_eps0.3": {
+   "full": {
+    "conversion": 0.8000000000000002,
+    "leg_per_order": 2.7012781399019747,
+    "price_per_order": 17.310738468197567,
+    "revenue_per_arrival": 13.848590774558057,
+    "fleet_km_per_arrival": 2.1610225119215802,
+    "cust_util_km": -2.718761582350376
+   },
+   "order_random": {
+    "conversion": 0.8470540540177295,
+    "leg_per_order": 2.6120855208323595,
+    "price_per_order": 17.252151443781308,
+    "revenue_per_arrival": 14.613504820982783,
+    "fleet_km_per_arrival": 2.2125776298620625,
+    "cust_util_km": -2.7669757275645286,
+    "moved_share": 0.07121550528816449
+   },
+   "order_customer_first": {
+    "conversion": 0.8631754455958648,
+    "leg_per_order": 2.4461090742654688,
+    "price_per_order": 17.03113811743281,
+    "revenue_per_arrival": 14.700860233519785,
+    "fleet_km_per_arrival": 2.1114212901551843,
+    "cust_util_km": -2.783430078438684,
+    "moved_share": 0.08658397690433917
+   },
+   "order_fleet": {
+    "conversion": 0.8607775428123888,
+    "leg_per_order": 2.410713736159773,
+    "price_per_order": 17.420799815744516,
+    "revenue_per_arrival": 14.99543325922308,
+    "fleet_km_per_arrival": 2.075088246235683,
+    "cust_util_km": -2.7839077924448348,
+    "moved_share": 0.0878066136317108
+   },
+   "order_revenue": {
+    "conversion": 0.8473385385386356,
+    "leg_per_order": 2.5265684439594156,
+    "price_per_order": 18.05708776164528,
+    "revenue_per_arrival": 15.300466354216397,
+    "fleet_km_per_arrival": 2.140858812822406,
+    "cust_util_km": -2.7733428892612566,
+    "moved_share": 0.08398918610636814
+   },
+   "radius_1.5": {
+    "conversion": 0.703241235218763,
+    "leg_per_order": 2.101857123988362,
+    "price_per_order": 17.858896122830163,
+    "revenue_per_arrival": 12.559112169062661,
+    "fleet_km_per_arrival": 1.4781126001269325,
+    "cust_util_km": -2.9371277079555878,
+    "moved_share": 0.23386004654582893,
+    "num_shown": 1.1129
+   },
+   "radius_2.0": {
+    "conversion": 0.7121855994728137,
+    "leg_per_order": 2.093244775777243,
+    "price_per_order": 17.86794041749883,
+    "revenue_per_arrival": 12.72528985758092,
+    "fleet_km_per_arrival": 1.4907787854802514,
+    "cust_util_km": -2.9219554192733996,
+    "moved_share": 0.2198241746753367,
+    "num_shown": 1.2926
+   },
+   "radius_2.5": {
+    "conversion": 0.7284069601321117,
+    "leg_per_order": 2.099568086281655,
+    "price_per_order": 17.789251275879298,
+    "revenue_per_arrival": 12.95781444488953,
+    "fleet_km_per_arrival": 1.5293400073188153,
+    "cust_util_km": -2.8963422192905366,
+    "moved_share": 0.1965096905915765,
+    "num_shown": 1.6531
+   },
+   "radius_3.0": {
+    "conversion": 0.7462973953460134,
+    "leg_per_order": 2.142176058813766,
+    "price_per_order": 17.66879998694875,
+    "revenue_per_arrival": 13.186179409149528,
+    "fleet_km_per_arrival": 1.5987004130653018,
+    "cust_util_km": -2.8637266968152093,
+    "moved_share": 0.1649282880733127,
+    "num_shown": 2.1563
+   },
+   "radius_3.5": {
+    "conversion": 0.7609962186799559,
+    "leg_per_order": 2.2100188974627546,
+    "price_per_order": 17.576050351421237,
+    "revenue_per_arrival": 13.375307856760072,
+    "fleet_km_per_arrival": 1.6818160241804017,
+    "cust_util_km": -2.831768036349449,
+    "moved_share": 0.13184481734505935,
+    "num_shown": 2.7367
+   },
+   "radius_4.0": {
+    "conversion": 0.7725667258467911,
+    "leg_per_order": 2.285999414693454,
+    "price_per_order": 17.499131510152967,
+    "revenue_per_arrival": 13.51924673596129,
+    "fleet_km_per_arrival": 1.7660870830974025,
+    "cust_util_km": -2.803064498984809,
+    "moved_share": 0.10039070590766792,
+    "num_shown": 3.3681
+   },
+   "radius_5.0": {
+    "conversion": 0.7858258373047033,
+    "leg_per_order": 2.4241438760540786,
+    "price_per_order": 17.41999884720759,
+    "revenue_per_arrival": 13.68908517995387,
+    "fleet_km_per_arrival": 1.9049548911472651,
+    "cust_util_km": -2.764231258128741,
+    "moved_share": 0.05546624398896964,
+    "num_shown": 4.675
+   },
+   "radius_6.0": {
+    "conversion": 0.792704061846371,
+    "leg_per_order": 2.534846254108692,
+    "price_per_order": 17.38347410759717,
+    "revenue_per_arrival": 13.779950534093496,
+    "fleet_km_per_arrival": 2.0093829217880184,
+    "cust_util_km": -2.741688468241608,
+    "moved_share": 0.02832204398789248,
+    "num_shown": 6.0048
+   },
+   "radius_8.0": {
+    "conversion": 0.7984070373237413,
+    "leg_per_order": 2.6580418510051627,
+    "price_per_order": 17.33436441630132,
+    "revenue_per_arrival": 13.83987853750922,
+    "fleet_km_per_arrival": 2.1221993193435456,
+    "cust_util_km": -2.7233010436541494,
+    "moved_share": 0.005673889791476068,
+    "num_shown": 8.363
+   },
+   "radius_15.0": {
+    "conversion": 0.8000000000000002,
+    "leg_per_order": 2.7012781399019747,
+    "price_per_order": 17.310738468197567,
+    "revenue_per_arrival": 13.848590774558057,
+    "fleet_km_per_arrival": 2.1610225119215802,
+    "cust_util_km": -2.718761582350376,
+    "moved_share": 0.0,
+    "num_shown": 10.0
+   },
+   "value_0.0": {
+    "conversion": 0.7572239340824374,
+    "leg_per_order": 2.611159605457791,
+    "price_per_order": 18.94900173038304,
+    "revenue_per_arrival": 14.348637637215555,
+    "fleet_km_per_arrival": 1.9772325489618932,
+    "cust_util_km": -2.861000210079342,
+    "moved_share": 0.15726990976628513,
+    "num_shown": 7.5317
+   },
+   "value_1.0": {
+    "conversion": 0.748126527260749,
+    "leg_per_order": 2.4956372088493826,
+    "price_per_order": 19.102030024608762,
+    "revenue_per_arrival": 14.290735385941115,
+    "fleet_km_per_arrival": 1.8670523983591971,
+    "cust_util_km": -2.877659064430649,
+    "moved_share": 0.17441884184453174,
+    "num_shown": 6.3761
+   },
+   "value_2.0": {
+    "conversion": 0.7373522734921786,
+    "leg_per_order": 2.3471815948167194,
+    "price_per_order": 19.112095264602797,
+    "revenue_per_arrival": 14.092346894553973,
+    "fleet_km_per_arrival": 1.7306996852371055,
+    "cust_util_km": -2.8936319339806795,
+    "moved_share": 0.19126354625112701,
+    "num_shown": 4.6593
+   },
+   "value_3.0": {
+    "conversion": 0.7279981924754617,
+    "leg_per_order": 2.25788792746365,
+    "price_per_order": 19.062237358000477,
+    "revenue_per_arrival": 13.877274341162568,
+    "fleet_km_per_arrival": 1.6437383300057038,
+    "cust_util_km": -2.9037641277935866,
+    "moved_share": 0.20176081914461028,
+    "num_shown": 3.3512
+   },
+   "value_4.0": {
+    "conversion": 0.7222235108763526,
+    "leg_per_order": 2.2020296599343516,
+    "price_per_order": 18.959372918052097,
+    "revenue_per_arrival": 13.692904872889624,
+    "fleet_km_per_arrival": 1.5903575920516484,
+    "cust_util_km": -2.9106478189557494,
+    "moved_share": 0.20842444560258763,
+    "num_shown": 2.6411
+   },
+   "value_6.0": {
+    "conversion": 0.7127799407111636,
+    "leg_per_order": 2.145134175910698,
+    "price_per_order": 18.78709545529807,
+    "revenue_per_arrival": 13.391064784762328,
+    "fleet_km_per_arrival": 1.529008610723118,
+    "cust_util_km": -2.924664947390522,
+    "moved_share": 0.22226248503143753,
+    "num_shown": 1.9604
+   },
+   "value_8.0": {
+    "conversion": 0.7068107552101219,
+    "leg_per_order": 2.121986246221621,
+    "price_per_order": 18.658264394272063,
+    "revenue_per_arrival": 13.187861947425565,
+    "fleet_km_per_arrival": 1.4998427012373958,
+    "cust_util_km": -2.9328426964767718,
+    "moved_share": 0.22999409900612242,
+    "num_shown": 1.628
+   }
+  },
+  "conv0.9_eps0.0": {
+   "full": {
+    "conversion": 0.9000000000000004,
+    "leg_per_order": 2.727387484748718,
+    "price_per_order": 17.372804526180772,
+    "revenue_per_arrival": 15.635524073562701,
+    "fleet_km_per_arrival": 2.454648736273847,
+    "cust_util_km": -2.9186660023767703
+   },
+   "order_random": {
+    "conversion": 0.9260349325553707,
+    "leg_per_order": 2.6338008540247415,
+    "price_per_order": 17.303068841127875,
+    "revenue_per_arrival": 16.023246187294788,
+    "fleet_km_per_arrival": 2.4389915962210793,
+    "cust_util_km": -2.9639728915361636,
+    "moved_share": 0.05544399873231753
+   },
+   "order_customer_first": {
+    "conversion": 0.9346825686755805,
+    "leg_per_order": 2.46504523039002,
+    "price_per_order": 17.083552348608908,
+    "revenue_per_arrival": 15.96769859130152,
+    "fleet_km_per_arrival": 2.3040348078424318,
+    "cust_util_km": -2.97587119249133,
+    "moved_share": 0.0895258408125557
+   },
+   "order_fleet": {
+    "conversion": 0.9334380688168465,
+    "leg_per_order": 2.430032318047306,
+    "price_per_order": 17.473619551806312,
+    "revenue_per_arrival": 16.310541689678374,
+    "fleet_km_per_arrival": 2.2682846741206024,
+    "cust_util_km": -2.977383862127003,
+    "moved_share": 0.09151190671781995
+   },
+   "order_revenue": {
+    "conversion": 0.9264003930604491,
+    "leg_per_order": 2.5460287048382644,
+    "price_per_order": 18.098448928635456,
+    "revenue_per_arrival": 16.76641020127235,
+    "fleet_km_per_arrival": 2.3586419929053544,
+    "cust_util_km": -2.9709213139214246,
+    "moved_share": 0.0888664950276203
+   },
+   "radius_1.5": {
+    "conversion": 0.76751649407546,
+    "leg_per_order": 1.476663672724963,
+    "price_per_order": 19.298848287324425,
+    "revenue_per_arrival": 14.812184377181437,
+    "fleet_km_per_arrival": 1.1333637250184558,
+    "cust_util_km": -4.216871571382517,
+    "moved_share": 0.5087119247450812,
+    "num_shown": 1.1129
+   },
+   "radius_2.0": {
+    "conversion": 0.7835197125420036,
+    "leg_per_order": 1.5113510681800548,
+    "price_per_order": 19.140871635603695,
+    "revenue_per_arrival": 14.997250241731596,
+    "fleet_km_per_arrival": 1.1841733544904867,
+    "cust_util_km": -4.076353961543531,
+    "moved_share": 0.4668867755047213,
+    "num_shown": 1.2926
+   },
+   "radius_2.5": {
+    "conversion": 0.8123112172368466,
+    "leg_per_order": 1.6095375593075965,
+    "price_per_order": 18.68293274194566,
+    "revenue_per_arrival": 15.176355837164015,
+    "fleet_km_per_arrival": 1.307445413989577,
+    "cust_util_km": -3.8285350074241826,
+    "moved_share": 0.3945818314676303,
+    "num_shown": 1.6531
+   },
+   "radius_3.0": {
+    "conversion": 0.8398097860342967,
+    "leg_per_order": 1.7664211537581902,
+    "price_per_order": 18.200579678196164,
+    "revenue_per_arrival": 15.285024925246086,
+    "fleet_km_per_arrival": 1.4834577711841213,
+    "cust_util_km": -3.5791197112438953,
+    "moved_share": 0.3119774979188167,
+    "num_shown": 2.1563
+   },
+   "radius_3.5": {
+    "conversion": 0.8592626522187519,
+    "leg_per_order": 1.9310085743499668,
+    "price_per_order": 17.921762206150223,
+    "revenue_per_arrival": 15.39950092569043,
+    "fleet_km_per_arrival": 1.6592435490531032,
+    "cust_util_km": -3.3883068383855512,
+    "moved_share": 0.23839012654984837,
+    "num_shown": 2.7367
+   },
+   "radius_4.0": {
+    "conversion": 0.8729099628716167,
+    "leg_per_order": 2.076606012678811,
+    "price_per_order": 17.739988874262366,
+    "revenue_per_arrival": 15.485413029575255,
+    "fleet_km_per_arrival": 1.8126900774264367,
+    "cust_util_km": -3.247277497274199,
+    "moved_share": 0.17596180597533545,
+    "num_shown": 3.3681
+   },
+   "radius_5.0": {
+    "conversion": 0.8869851637041837,
+    "leg_per_order": 2.306562637308775,
+    "price_per_order": 17.564798503118897,
+    "revenue_per_arrival": 15.579715675719914,
+    "fleet_km_per_arrival": 2.0458868384472773,
+    "cust_util_km": -3.084975487143177,
+    "moved_share": 0.09452145460960422,
+    "num_shown": 4.675
+   },
+   "radius_6.0": {
+    "conversion": 0.8933590925359569,
+    "leg_per_order": 2.477969819869568,
+    "price_per_order": 17.494910282115534,
+    "revenue_per_arrival": 15.629237173628715,
+    "fleet_km_per_arrival": 2.213716869610166,
+    "cust_util_km": -3.0006977503450862,
+    "moved_share": 0.04795701429353314,
+    "num_shown": 6.0048
+   },
+   "radius_8.0": {
+    "conversion": 0.8985252496349665,
+    "leg_per_order": 2.662562900563115,
+    "price_per_order": 17.411329302161654,
+    "revenue_per_arrival": 15.64451900770141,
+    "fleet_km_per_arrival": 2.392379994897274,
+    "cust_util_km": -2.9348277271001306,
+    "moved_share": 0.009695809862237876,
+    "num_shown": 8.363
+   },
+   "radius_15.0": {
+    "conversion": 0.9000000000000004,
+    "leg_per_order": 2.727387484748718,
+    "price_per_order": 17.372804526180772,
+    "revenue_per_arrival": 15.635524073562701,
+    "fleet_km_per_arrival": 2.454648736273847,
+    "cust_util_km": -2.9186660023767703,
+    "moved_share": 0.0,
+    "num_shown": 10.0
+   },
+   "value_0.0": {
+    "conversion": 0.7949031983995717,
+    "leg_per_order": 2.57297867112305,
+    "price_per_order": 22.671844929482013,
+    "revenue_per_arrival": 18.021922048064365,
+    "fleet_km_per_arrival": 2.0452689750895923,
+    "cust_util_km": -4.183215666584398,
+    "moved_share": 0.49155839711634636,
+    "num_shown": 5.903
+   },
+   "value_1.0": {
+    "conversion": 0.7827542294766514,
+    "leg_per_order": 2.2532553587559225,
+    "price_per_order": 22.849803913840752,
+    "revenue_per_arrival": 17.885780656270992,
+    "fleet_km_per_arrival": 1.7637451621571278,
+    "cust_util_km": -4.248722345177477,
+    "moved_share": 0.5141324909728334,
+    "num_shown": 4.7071
+   },
+   "value_2.0": {
+    "conversion": 0.7745043531099467,
+    "leg_per_order": 2.028668076483442,
+    "price_per_order": 22.7217650136771,
+    "revenue_per_arrival": 17.5981059134342,
+    "fleet_km_per_arrival": 1.571212256251608,
+    "cust_util_km": -4.292502531290165,
+    "moved_share": 0.5264681089451972,
+    "num_shown": 3.3253
+   },
+   "value_3.0": {
+    "conversion": 0.7618994622137609,
+    "leg_per_order": 1.8533723997762228,
+    "price_per_order": 22.583212108099886,
+    "revenue_per_arrival": 17.206137160220596,
+    "fleet_km_per_arrival": 1.4120834346713316,
+    "cust_util_km": -4.364124177095837,
+    "moved_share": 0.5449246102799294,
+    "num_shown": 2.2661
+   },
+   "value_4.0": {
+    "conversion": 0.7529721878956294,
+    "leg_per_order": 1.733645419968315,
+    "price_per_order": 22.358840296636362,
+    "revenue_per_arrival": 16.835584896967244,
+    "fleet_km_per_arrival": 1.3053867849087795,
+    "cust_util_km": -4.393027217888922,
+    "moved_share": 0.5490569922108387,
+    "num_shown": 1.8628
+   },
+   "value_6.0": {
+    "conversion": 0.7329849046788725,
+    "leg_per_order": 1.586740495846186,
+    "price_per_order": 22.025518290358875,
+    "revenue_per_arrival": 16.14437242456146,
+    "fleet_km_per_arrival": 1.1630568310979235,
+    "cust_util_km": -4.46977964736425,
+    "moved_share": 0.5659643321511442,
+    "num_shown": 1.4319
+   },
+   "value_8.0": {
+    "conversion": 0.720449822730153,
+    "leg_per_order": 1.531086928095253,
+    "price_per_order": 21.81122838224358,
+    "revenue_per_arrival": 15.71389562151427,
+    "fleet_km_per_arrival": 1.1030713059306796,
+    "cust_util_km": -4.527424798099074,
+    "moved_share": 0.5783073128180871,
+    "num_shown": 1.2348
+   }
+  },
+  "conv0.9_eps0.1": {
+   "full": {
+    "conversion": 0.9000000000000004,
+    "leg_per_order": 2.727387484748718,
+    "price_per_order": 17.372804526180772,
+    "revenue_per_arrival": 15.635524073562701,
+    "fleet_km_per_arrival": 2.454648736273847,
+    "cust_util_km": -2.9186660023767703
+   },
+   "order_random": {
+    "conversion": 0.9260349325553707,
+    "leg_per_order": 2.6338008540247415,
+    "price_per_order": 17.303068841127875,
+    "revenue_per_arrival": 16.023246187294788,
+    "fleet_km_per_arrival": 2.4389915962210793,
+    "cust_util_km": -2.9639728915361636,
+    "moved_share": 0.05544399873231753
+   },
+   "order_customer_first": {
+    "conversion": 0.9346825686755805,
+    "leg_per_order": 2.46504523039002,
+    "price_per_order": 17.083552348608908,
+    "revenue_per_arrival": 15.96769859130152,
+    "fleet_km_per_arrival": 2.3040348078424318,
+    "cust_util_km": -2.97587119249133,
+    "moved_share": 0.0895258408125557
+   },
+   "order_fleet": {
+    "conversion": 0.9334380688168465,
+    "leg_per_order": 2.430032318047306,
+    "price_per_order": 17.473619551806312,
+    "revenue_per_arrival": 16.310541689678374,
+    "fleet_km_per_arrival": 2.2682846741206024,
+    "cust_util_km": -2.977383862127003,
+    "moved_share": 0.09151190671781995
+   },
+   "order_revenue": {
+    "conversion": 0.9264003930604491,
+    "leg_per_order": 2.5460287048382644,
+    "price_per_order": 18.098448928635456,
+    "revenue_per_arrival": 16.76641020127235,
+    "fleet_km_per_arrival": 2.3586419929053544,
+    "cust_util_km": -2.9709213139214246,
+    "moved_share": 0.0888664950276203
+   },
+   "radius_1.5": {
+    "conversion": 0.8008463679344651,
+    "leg_per_order": 1.7770264649391538,
+    "price_per_order": 18.621290379662245,
+    "revenue_per_arrival": 14.912792766805506,
+    "fleet_km_per_arrival": 1.4231251901699433,
+    "cust_util_km": -3.565259826476357,
+    "moved_share": 0.39216935963381944,
+    "num_shown": 1.1129
+   },
+   "radius_2.0": {
+    "conversion": 0.8114998108896212,
+    "leg_per_order": 1.7848449929677075,
+    "price_per_order": 18.56614401925847,
+    "revenue_per_arrival": 15.06642236057772,
+    "fleet_km_per_arrival": 1.448401374260582,
+    "cust_util_km": -3.5099096942668897,
+    "moved_share": 0.3653186118989657,
+    "num_shown": 1.2926
+   },
+   "radius_2.5": {
+    "conversion": 0.8307086966881303,
+    "leg_per_order": 1.8280728538762276,
+    "price_per_order": 18.3236546870242,
+    "revenue_per_arrival": 15.221619303621221,
+    "fleet_km_per_arrival": 1.518596017894472,
+    "cust_util_km": -3.413747658178271,
+    "moved_share": 0.3196730568714398,
+    "num_shown": 1.6531
+   },
+   "radius_3.0": {
+    "conversion": 0.8504422786072547,
+    "leg_per_order": 1.924481445689475,
+    "price_per_order": 18.023828869740406,
+    "revenue_per_arrival": 15.328226093209253,
+    "fleet_km_per_arrival": 1.636660385809541,
+    "cust_util_km": -3.3027223033928936,
+    "moved_share": 0.26169165551228896,
+    "num_shown": 2.1563
+   },
+   "radius_3.5": {
+    "conversion": 0.8654283780900132,
+    "leg_per_order": 2.0437978891359614,
+    "price_per_order": 17.827331238060477,
+    "revenue_per_arrival": 15.428278359028106,
+    "fleet_km_per_arrival": 1.7687606923387276,
+    "cust_util_km": -3.2054274113305583,
+    "moved_share": 0.20494568351511408,
+    "num_shown": 2.7367
+   },
+   "radius_4.0": {
+    "conversion": 0.8765572777925509,
+    "leg_per_order": 2.1599055129605427,
+    "price_per_order": 17.685122805554702,
+    "revenue_per_arrival": 15.50202310386399,
+    "fleet_km_per_arrival": 1.8932808967298167,
+    "cust_util_km": -3.125668207563304,
+    "moved_share": 0.15365655567090095,
+    "num_shown": 3.3681
+   },
+   "radius_5.0": {
+    "conversion": 0.888488680435831,
+    "leg_per_order": 2.3547379489347318,
+    "price_per_order": 17.54132969976049,
+    "revenue_per_arrival": 15.585272878030047,
+    "fleet_km_per_arrival": 2.092158013021195,
+    "cust_util_km": -3.0267187624437626,
+    "moved_share": 0.08380728082148058,
+    "num_shown": 4.675
+   },
+   "radius_6.0": {
+    "conversion": 0.8940827813568463,
+    "leg_per_order": 2.5049488647070564,
+    "price_per_order": 17.48128913387787,
+    "revenue_per_arrival": 15.629719610520741,
+    "fleet_km_per_arrival": 2.2396316481139595,
+    "cust_util_km": -2.9726588388332056,
+    "moved_share": 0.04279500523405663,
+    "num_shown": 6.0048
+   },
+   "radius_8.0": {
+    "conversion": 0.8986776460199176,
+    "leg_per_order": 2.6692217570610137,
+    "price_per_order": 17.407329984602587,
+    "revenue_per_arrival": 15.643578334054583,
+    "fleet_km_per_arrival": 2.3987699253407406,
+    "cust_util_km": -2.9294237696908136,
+    "moved_share": 0.008700076524017383,
+    "num_shown": 8.363
+   },
+   "radius_15.0": {
+    "conversion": 0.9000000000000004,
+    "leg_per_order": 2.727387484748718,
+    "price_per_order": 17.372804526180772,
+    "revenue_per_arrival": 15.635524073562701,
+    "fleet_km_per_arrival": 2.454648736273847,
+    "cust_util_km": -2.9186660023767703,
+    "moved_share": 0.0,
+    "num_shown": 10.0
+   },
+   "value_0.0": {
+    "conversion": 0.826540517582812,
+    "leg_per_order": 2.587607598661706,
+    "price_per_order": 21.137527643726337,
+    "revenue_per_arrival": 17.471023039066566,
+    "fleet_km_per_arrival": 2.138762523899064,
+    "cust_util_km": -3.5284498448612767,
+    "moved_share": 0.37426542505988264,
+    "num_shown": 6.1381
+   },
+   "value_1.0": {
+    "conversion": 0.8176230441477211,
+    "leg_per_order": 2.329858014555437,
+    "price_per_order": 21.223587174541112,
+    "revenue_per_arrival": 17.35289395338284,
+    "fleet_km_per_arrival": 1.9049456022927822,
+    "cust_util_km": -3.552792782634545,
+    "moved_share": 0.3862570058018692,
+    "num_shown": 4.8903
+   },
+   "value_2.0": {
+    "conversion": 0.8122528297468333,
+    "leg_per_order": 2.185188188053517,
+    "price_per_order": 21.1258293895601,
+    "revenue_per_arrival": 17.15951470241901,
+    "fleet_km_per_arrival": 1.7749252892758247,
+    "cust_util_km": -3.5687941526110096,
+    "moved_share": 0.39388931129251126,
+    "num_shown": 3.6073
+   },
+   "value_3.0": {
+    "conversion": 0.8054574453371308,
+    "leg_per_order": 2.057652403685797,
+    "price_per_order": 20.942587170127076,
+    "revenue_per_arrival": 16.86836276080073,
+    "fleet_km_per_arrival": 1.6573514484645686,
+    "cust_util_km": -3.5876187286949817,
+    "moved_share": 0.4019319844725475,
+    "num_shown": 2.4931
+   },
+   "value_4.0": {
+    "conversion": 0.8020360457182553,
+    "leg_per_order": 1.9701781534216685,
+    "price_per_order": 20.69721100973093,
+    "revenue_per_arrival": 16.599909275640933,
+    "fleet_km_per_arrival": 1.580153895530809,
+    "cust_util_km": -3.584371617748103,
+    "moved_share": 0.3987485310468262,
+    "num_shown": 2.0665
+   },
+   "value_6.0": {
+    "conversion": 0.7942118849068733,
+    "leg_per_order": 1.8702593260567464,
+    "price_per_order": 20.317615664162524,
+    "revenue_per_arrival": 16.136491833447934,
+    "fleet_km_per_arrival": 1.485382184612187,
+    "cust_util_km": -3.595766812537715,
+    "moved_share": 0.4038242455495281,
+    "num_shown": 1.6196
+   },
+   "value_8.0": {
+    "conversion": 0.7900702284097186,
+    "leg_per_order": 1.8310466017280034,
+    "price_per_order": 20.07904860107835,
+    "revenue_per_arrival": 15.863858514503814,
+    "fleet_km_per_arrival": 1.4466554068560826,
+    "cust_util_km": -3.605337863797866,
+    "moved_share": 0.4081583590678259,
+    "num_shown": 1.408
+   }
+  },
+  "conv0.9_eps0.3": {
+   "full": {
+    "conversion": 0.9000000000000004,
+    "leg_per_order": 2.727387484748718,
+    "price_per_order": 17.372804526180772,
+    "revenue_per_arrival": 15.635524073562701,
+    "fleet_km_per_arrival": 2.454648736273847,
+    "cust_util_km": -2.9186660023767703
+   },
+   "order_random": {
+    "conversion": 0.9260349325553707,
+    "leg_per_order": 2.6338008540247415,
+    "price_per_order": 17.303068841127875,
+    "revenue_per_arrival": 16.023246187294788,
+    "fleet_km_per_arrival": 2.4389915962210793,
+    "cust_util_km": -2.9639728915361636,
+    "moved_share": 0.05544399873231753
+   },
+   "order_customer_first": {
+    "conversion": 0.9346825686755805,
+    "leg_per_order": 2.46504523039002,
+    "price_per_order": 17.083552348608908,
+    "revenue_per_arrival": 15.96769859130152,
+    "fleet_km_per_arrival": 2.3040348078424318,
+    "cust_util_km": -2.97587119249133,
+    "moved_share": 0.0895258408125557
+   },
+   "order_fleet": {
+    "conversion": 0.9334380688168465,
+    "leg_per_order": 2.430032318047306,
+    "price_per_order": 17.473619551806312,
+    "revenue_per_arrival": 16.310541689678374,
+    "fleet_km_per_arrival": 2.2682846741206024,
+    "cust_util_km": -2.977383862127003,
+    "moved_share": 0.09151190671781995
+   },
+   "order_revenue": {
+    "conversion": 0.9264003930604491,
+    "leg_per_order": 2.5460287048382644,
+    "price_per_order": 18.098448928635456,
+    "revenue_per_arrival": 16.76641020127235,
+    "fleet_km_per_arrival": 2.3586419929053544,
+    "cust_util_km": -2.9709213139214246,
+    "moved_share": 0.0888664950276203
+   },
+   "radius_1.5": {
+    "conversion": 0.8405211254535209,
+    "leg_per_order": 2.1452910429110132,
+    "price_per_order": 17.989950701806485,
+    "revenue_per_arrival": 15.120933610735744,
+    "fleet_km_per_arrival": 1.8031624418129224,
+    "cust_util_km": -3.150957492798543,
+    "moved_share": 0.243813246057823,
+    "num_shown": 1.1129
+   },
+   "radius_2.0": {
+    "conversion": 0.8459458258818952,
+    "leg_per_order": 2.136161756670353,
+    "price_per_order": 17.993740581772062,
+    "revenue_per_arrival": 15.22172973715174,
+    "fleet_km_per_arrival": 1.8070771214638217,
+    "cust_util_km": -3.1367334086170806,
+    "moved_share": 0.23142069396378606,
+    "num_shown": 1.2926
+   },
+   "radius_2.5": {
+    "conversion": 0.8557190859037659,
+    "leg_per_order": 2.138393480520271,
+    "price_per_order": 17.9114507637213,
+    "revenue_per_arrival": 15.327170274741901,
+    "fleet_km_per_arrival": 1.8298641144533787,
+    "cust_util_km": -3.1129112953264957,
+    "moved_share": 0.21117188173290916,
+    "num_shown": 1.6531
+   },
+   "radius_3.0": {
+    "conversion": 0.8666396186796043,
+    "leg_per_order": 2.1753349931287445,
+    "price_per_order": 17.781226520992853,
+    "revenue_per_arrival": 15.40991537180891,
+    "fleet_km_per_arrival": 1.8852314889454944,
+    "cust_util_km": -3.080200193803064,
+    "moved_share": 0.18096430010908884,
+    "num_shown": 2.1563
+   },
+   "radius_3.5": {
+    "conversion": 0.8757199354707907,
+    "leg_per_order": 2.238730664082661,
+    "price_per_order": 17.678808570955837,
+    "revenue_per_arrival": 15.48168510095791,
+    "fleet_km_per_arrival": 1.9605010726869485,
+    "cust_util_km": -3.046222949330225,
+    "moved_share": 0.14692061601703418,
+    "num_shown": 2.7367
+   },
+   "radius_4.0": {
+    "conversion": 0.8830163460202757,
+    "leg_per_order": 2.311117200669762,
+    "price_per_order": 17.592016842776722,
+    "revenue_per_arrival": 15.534038431635848,
+    "fleet_km_per_arrival": 2.0407542657600213,
+    "cust_util_km": -3.014516846181121,
+    "moved_share": 0.1130187221883866,
+    "num_shown": 3.3681
+   },
+   "radius_5.0": {
+    "conversion": 0.8913421898834244,
+    "leg_per_order": 2.446480808177871,
+    "price_per_order": 17.497713326154667,
+    "revenue_per_arrival": 15.59645011408708,
+    "fleet_km_per_arrival": 2.1806515610690336,
+    "cust_util_km": -2.9708804788988643,
+    "moved_share": 0.0633270588764179,
+    "num_shown": 4.675
+   },
+   "radius_6.0": {
+    "conversion": 0.8954871052404219,
+    "leg_per_order": 2.5574407681702067,
+    "price_per_order": 17.455069321061437,
+    "revenue_per_arrival": 15.6307894980882,
+    "fleet_km_per_arrival": 2.290155230312579,
+    "cust_util_km": -2.9452642914005103,
+    "moved_share": 0.032733735459117064,
+    "num_shown": 6.0048
+   },
+   "radius_8.0": {
+    "conversion": 0.8989790330710977,
+    "leg_per_order": 2.682417978186,
+    "price_per_order": 17.399432933751463,
+    "revenue_per_arrival": 15.641725394769304,
+    "fleet_km_per_arrival": 2.411437520322179,
+    "cust_util_km": -2.924056795712562,
+    "moved_share": 0.0067266253507274045,
+    "num_shown": 8.363
+   },
+   "radius_15.0": {
+    "conversion": 0.9000000000000004,
+    "leg_per_order": 2.727387484748718,
+    "price_per_order": 17.372804526180772,
+    "revenue_per_arrival": 15.635524073562701,
+    "fleet_km_per_arrival": 2.454648736273847,
+    "cust_util_km": -2.9186660023767703,
+    "moved_share": 0.0,
+    "num_shown": 10.0
+   },
+   "value_0.0": {
+    "conversion": 0.8569262503306694,
+    "leg_per_order": 2.6415142489748473,
+    "price_per_order": 19.592555713836493,
+    "revenue_per_arrival": 16.78937530225264,
+    "fleet_km_per_arrival": 2.2635829005690504,
+    "cust_util_km": -3.139050032903528,
+    "moved_share": 0.23401435539199553,
+    "num_shown": 6.4288
+   },
+   "value_1.0": {
+    "conversion": 0.8528641990526538,
+    "leg_per_order": 2.467647071441381,
+    "price_per_order": 19.594489367118445,
+    "revenue_per_arrival": 16.71143847993321,
+    "fleet_km_per_arrival": 2.10456784312948,
+    "cust_util_km": -3.142303119960476,
+    "moved_share": 0.23676612328842225,
+    "num_shown": 5.256
+   },
+   "value_2.0": {
+    "conversion": 0.8497415078562299,
+    "leg_per_order": 2.382811259550262,
+    "price_per_order": 19.530725487738472,
+    "revenue_per_arrival": 16.59606812547699,
+    "fleet_km_per_arrival": 2.024773632627042,
+    "cust_util_km": -3.146635991087203,
+    "moved_share": 0.2405861486374497,
+    "num_shown": 3.9365
+   },
+   "value_3.0": {
+    "conversion": 0.8474558644652607,
+    "leg_per_order": 2.303093420874761,
+    "price_per_order": 19.368447772176964,
+    "revenue_per_arrival": 16.413904650120482,
+    "fleet_km_per_arrival": 1.9517700259316748,
+    "cust_util_km": -3.147543203103744,
+    "moved_share": 0.24103164848520905,
+    "num_shown": 2.8241
+   },
+   "value_4.0": {
+    "conversion": 0.8470212701997581,
+    "leg_per_order": 2.2449978826663854,
+    "price_per_order": 19.173906924007742,
+    "revenue_per_arrival": 16.240706997464976,
+    "fleet_km_per_arrival": 1.9015609581718493,
+    "cust_util_km": -3.142310295896216,
+    "moved_share": 0.23583382498701466,
+    "num_shown": 2.3679
+   },
+   "value_6.0": {
+    "conversion": 0.8456700763269657,
+    "leg_per_order": 2.1876756422298933,
+    "price_per_order": 18.906591328981126,
+    "revenue_per_arrival": 15.988738532262216,
+    "fleet_km_per_arrival": 1.8500518273431976,
+    "cust_util_km": -3.1435180955159754,
+    "moved_share": 0.2376107301207483,
+    "num_shown": 1.9046
+   },
+   "value_8.0": {
+    "conversion": 0.8444296305914984,
+    "leg_per_order": 2.1616894032740714,
+    "price_per_order": 18.732418948846437,
+    "revenue_per_arrival": 15.818209613059583,
+    "fleet_km_per_arrival": 1.8253945842602808,
+    "cust_util_km": -3.1454954035449854,
+    "moved_share": 0.23971389594526363,
+    "num_shown": 1.6575
+   }
+  },
+  "conv0.95_eps0.0": {
+   "full": {
+    "conversion": 0.95,
+    "leg_per_order": 2.7409414924809803,
+    "price_per_order": 17.40252988738718,
+    "revenue_per_arrival": 16.53240339301782,
+    "fleet_km_per_arrival": 2.603894417856931,
+    "cust_util_km": -3.0091738731629425
+   },
+   "order_random": {
+    "conversion": 0.963653279140013,
+    "leg_per_order": 2.6445015621446024,
+    "price_per_order": 17.3264606319935,
+    "revenue_per_arrival": 16.696700603910877,
+    "fleet_km_per_arrival": 2.548382602051533,
+    "cust_util_km": -3.052473238205207,
+    "moved_share": 0.045807234186740015
+   },
+   "order_customer_first": {
+    "conversion": 0.9681163451303266,
+    "leg_per_order": 2.4741011357521683,
+    "price_per_order": 17.10727266050465,
+    "revenue_per_arrival": 16.561830283235718,
+    "fleet_km_per_arrival": 2.395217749027179,
+    "cust_util_km": -3.061781836473135,
+    "moved_share": 0.09055790681248851
+   },
+   "order_fleet": {
+    "conversion": 0.9674853949545364,
+    "leg_per_order": 2.439298670690958,
+    "price_per_order": 17.497444479807154,
+    "revenue_per_arrival": 16.928521983241296,
+    "fleet_km_per_arrival": 2.3599858378255174,
+    "cust_util_km": -3.063835020239142,
+    "moved_share": 0.09294449643902335
+   },
+   "order_revenue": {
+    "conversion": 0.9638957180848463,
+    "leg_per_order": 2.5556500229112955,
+    "price_per_order": 18.117149855268117,
+    "revenue_per_arrival": 17.46304316939443,
+    "fleet_km_per_arrival": 2.463380114007637,
+    "cust_util_km": -3.0596016229592546,
+    "moved_share": 0.09097897987351608
+   },
+   "radius_1.5": {
+    "conversion": 0.8705233722365628,
+    "leg_per_order": 1.507987585851009,
+    "price_per_order": 19.54458954102962,
+    "revenue_per_arrival": 17.01402199623656,
+    "fleet_km_per_arrival": 1.3127384385258938,
+    "cust_util_km": -4.43850093750395,
+    "moved_share": 0.537194901933127,
+    "num_shown": 1.1129
+   },
+   "radius_2.0": {
+    "conversion": 0.8804303742568691,
+    "leg_per_order": 1.5406277573039093,
+    "price_per_order": 19.349620599030793,
+    "revenue_per_arrival": 17.0359937057331,
+    "fleet_km_per_arrival": 1.3564154729536018,
+    "cust_util_km": -4.281892102742679,
+    "moved_share": 0.4935490978015365,
+    "num_shown": 1.2926
+   },
+   "radius_2.5": {
+    "conversion": 0.8981224817222246,
+    "leg_per_order": 1.632337127733829,
+    "price_per_order": 18.840590670965128,
+    "revenue_per_arrival": 16.921158050519793,
+    "fleet_km_per_arrival": 1.4660386721676344,
+    "cust_util_km": -4.005233331304038,
+    "moved_share": 0.4179922181184409,
+    "num_shown": 1.6531
+   },
+   "radius_3.0": {
+    "conversion": 0.9147578834602241,
+    "leg_per_order": 1.7844025264506487,
+    "price_per_order": 18.306534247900743,
+    "revenue_per_arrival": 16.74604652210179,
+    "fleet_km_per_arrival": 1.6322962783370722,
+    "cust_util_km": -3.728488565072092,
+    "moved_share": 0.3312442821444701,
+    "num_shown": 2.1563
+   },
+   "radius_3.5": {
+    "conversion": 0.9263125008180537,
+    "leg_per_order": 1.9462226103128593,
+    "price_per_order": 18.00110860732937,
+    "revenue_per_arrival": 16.674651931552663,
+    "fleet_km_per_arrival": 1.8028103333075451,
+    "cust_util_km": -3.5185097360475135,
+    "moved_share": 0.25361581338695804,
+    "num_shown": 2.7367
+   },
+   "radius_4.0": {
+    "conversion": 0.934396944635512,
+    "leg_per_order": 2.088870463363044,
+    "price_per_order": 17.80309613626247,
+    "revenue_per_arrival": 16.635158634775944,
+    "fleet_km_per_arrival": 1.9518341787057947,
+    "cust_util_km": -3.3640537602342477,
+    "moved_share": 0.18739814263324006,
+    "num_shown": 3.3681
+   },
+   "radius_5.0": {
+    "conversion": 0.9427497029896377,
+    "leg_per_order": 2.316660894392234,
+    "price_per_order": 17.60802839397114,
+    "revenue_per_arrival": 16.599963538649398,
+    "fleet_km_per_arrival": 2.184031370115987,
+    "cust_util_km": -3.1879125773575923,
+    "moved_share": 0.10092667953335012,
+    "num_shown": 4.675
+   },
+   "radius_6.0": {
+    "conversion": 0.9462840478469016,
+    "leg_per_order": 2.488742291084003,
+    "price_per_order": 17.53205923731033,
+    "revenue_per_arrival": 16.59030798217368,
+    "fleet_km_per_arrival": 2.355057129254742,
+    "cust_util_km": -3.0975617232048136,
+    "moved_share": 0.05145741769473122,
+    "num_shown": 6.0048
+   },
+   "radius_8.0": {
+    "conversion": 0.949160218213057,
+    "leg_per_order": 2.674833767340464,
+    "price_per_order": 17.443389575587585,
+    "revenue_per_arrival": 16.556571455940073,
+    "fleet_km_per_arrival": 2.538845802292528,
+    "cust_util_km": -3.0267594840353933,
+    "moved_share": 0.010529567786172273,
+    "num_shown": 8.363
+   },
+   "radius_15.0": {
+    "conversion": 0.95,
+    "leg_per_order": 2.7409414924809803,
+    "price_per_order": 17.40252988738718,
+    "revenue_per_arrival": 16.53240339301782,
+    "fleet_km_per_arrival": 2.603894417856931,
+    "cust_util_km": -3.0091738731629425,
+    "moved_share": 0.0,
+    "num_shown": 10.0
+   },
+   "value_0.0": {
+    "conversion": 0.8623631502135686,
+    "leg_per_order": 2.4889231023744194,
+    "price_per_order": 23.740162327420002,
+    "revenue_per_arrival": 20.472641171255397,
+    "fleet_km_per_arrival": 2.1463555672029324,
+    "cust_util_km": -4.737929086477254,
+    "moved_share": 0.5961402089150177,
+    "num_shown": 4.794
+   },
+   "value_1.0": {
+    "conversion": 0.8580002325831366,
+    "leg_per_order": 2.29096667469316,
+    "price_per_order": 23.763804311595386,
+    "revenue_per_arrival": 20.38934962640899,
+    "fleet_km_per_arrival": 1.9656499397269465,
+    "cust_util_km": -4.768398768066948,
+    "moved_share": 0.6066059805841189,
+    "num_shown": 3.9904
+   },
+   "value_2.0": {
+    "conversion": 0.8502333047713233,
+    "leg_per_order": 2.051542344503823,
+    "price_per_order": 23.590337118524815,
+    "revenue_per_arrival": 20.05729028895297,
+    "fleet_km_per_arrival": 1.744289627445794,
+    "cust_util_km": -4.835886107026156,
+    "moved_share": 0.624088714931258,
+    "num_shown": 2.5447
+   },
+   "value_3.0": {
+    "conversion": 0.8459247111111894,
+    "leg_per_order": 1.8707942514806195,
+    "price_per_order": 23.24902460202882,
+    "revenue_per_arrival": 19.66692442008816,
+    "fleet_km_per_arrival": 1.582551086732217,
+    "cust_util_km": -4.8475291132831435,
+    "moved_share": 0.624009627455047,
+    "num_shown": 1.8535
+   },
+   "value_4.0": {
+    "conversion": 0.8401313435297015,
+    "leg_per_order": 1.777009047210055,
+    "price_per_order": 23.03659959345423,
+    "revenue_per_arrival": 19.353769366804478,
+    "fleet_km_per_arrival": 1.4929209982970184,
+    "cust_util_km": -4.873386250939934,
+    "moved_share": 0.6272965872944883,
+    "num_shown": 1.5903
+   },
+   "value_6.0": {
+    "conversion": 0.8263027468261225,
+    "leg_per_order": 1.6393625580975943,
+    "price_per_order": 22.602900206337818,
+    "revenue_per_arrival": 18.676838526733672,
+    "fleet_km_per_arrival": 1.354609784799941,
+    "cust_util_km": -4.921507601156018,
+    "moved_share": 0.6317127780027795,
+    "num_shown": 1.266
+   },
+   "value_8.0": {
+    "conversion": 0.819349719391556,
+    "leg_per_order": 1.584988081324877,
+    "price_per_order": 22.308705538083508,
+    "revenue_per_arrival": 18.278631622617574,
+    "fleet_km_per_arrival": 1.2986595396724987,
+    "cust_util_km": -4.953485755050346,
+    "moved_share": 0.6367521134123039,
+    "num_shown": 1.1146
+   }
+  },
+  "conv0.95_eps0.1": {
+   "full": {
+    "conversion": 0.95,
+    "leg_per_order": 2.7409414924809803,
+    "price_per_order": 17.40252988738718,
+    "revenue_per_arrival": 16.53240339301782,
+    "fleet_km_per_arrival": 2.603894417856931,
+    "cust_util_km": -3.0091738731629425
+   },
+   "order_random": {
+    "conversion": 0.963653279140013,
+    "leg_per_order": 2.6445015621446024,
+    "price_per_order": 17.3264606319935,
+    "revenue_per_arrival": 16.696700603910877,
+    "fleet_km_per_arrival": 2.548382602051533,
+    "cust_util_km": -3.052473238205207,
+    "moved_share": 0.045807234186740015
+   },
+   "order_customer_first": {
+    "conversion": 0.9681163451303266,
+    "leg_per_order": 2.4741011357521683,
+    "price_per_order": 17.10727266050465,
+    "revenue_per_arrival": 16.561830283235718,
+    "fleet_km_per_arrival": 2.395217749027179,
+    "cust_util_km": -3.061781836473135,
+    "moved_share": 0.09055790681248851
+   },
+   "order_fleet": {
+    "conversion": 0.9674853949545364,
+    "leg_per_order": 2.439298670690958,
+    "price_per_order": 17.497444479807154,
+    "revenue_per_arrival": 16.928521983241296,
+    "fleet_km_per_arrival": 2.3599858378255174,
+    "cust_util_km": -3.063835020239142,
+    "moved_share": 0.09294449643902335
+   },
+   "order_revenue": {
+    "conversion": 0.9638957180848463,
+    "leg_per_order": 2.5556500229112955,
+    "price_per_order": 18.117149855268117,
+    "revenue_per_arrival": 17.46304316939443,
+    "fleet_km_per_arrival": 2.463380114007637,
+    "cust_util_km": -3.0596016229592546,
+    "moved_share": 0.09097897987351608
+   },
+   "radius_1.5": {
+    "conversion": 0.8928511686973452,
+    "leg_per_order": 1.8086090570667221,
+    "price_per_order": 18.74922538972711,
+    "revenue_per_arrival": 16.740267801387784,
+    "fleet_km_per_arrival": 1.6148187103186262,
+    "cust_util_km": -3.6891630038637255,
+    "moved_share": 0.40402769947114675,
+    "num_shown": 1.1129
+   },
+   "radius_2.0": {
+    "conversion": 0.8990519215687364,
+    "leg_per_order": 1.815116925920657,
+    "price_per_order": 18.68040483009975,
+    "revenue_per_arrival": 16.794653858183086,
+    "fleet_km_per_arrival": 1.6318843601209043,
+    "cust_util_km": -3.632787502534337,
+    "moved_share": 0.37783400469684586,
+    "num_shown": 1.2926
+   },
+   "radius_2.5": {
+    "conversion": 0.9101565286498984,
+    "leg_per_order": 1.8532030382747529,
+    "price_per_order": 18.423745335476102,
+    "revenue_per_arrival": 16.768492099266687,
+    "fleet_km_per_arrival": 1.686704844199594,
+    "cust_util_km": -3.534738144119673,
+    "moved_share": 0.33337729580460906,
+    "num_shown": 1.6531
+   },
+   "radius_3.0": {
+    "conversion": 0.9215479094314271,
+    "leg_per_order": 1.9443105883566605,
+    "price_per_order": 18.1039211258965,
+    "revenue_per_arrival": 16.683630666081367,
+    "fleet_km_per_arrival": 1.7917753579854685,
+    "cust_util_km": -3.419060343847366,
+    "moved_share": 0.27509304800222334,
+    "num_shown": 2.1563
+   },
+   "radius_3.5": {
+    "conversion": 0.9301778855572711,
+    "leg_per_order": 2.060075782908868,
+    "price_per_order": 17.893945429068967,
+    "revenue_per_arrival": 16.64455232348857,
+    "fleet_km_per_arrival": 1.9162369358339106,
+    "cust_util_km": -3.3161050434335264,
+    "moved_share": 0.21665575109059326,
+    "num_shown": 2.7367
+   },
+   "radius_4.0": {
+    "conversion": 0.9366392603352022,
+    "leg_per_order": 2.1731222222290505,
+    "price_per_order": 17.74129135283359,
+    "revenue_per_arrival": 16.617190010109372,
+    "fleet_km_per_arrival": 2.035431590846609,
+    "cust_util_km": -3.2308140195585207,
+    "moved_share": 0.1629818315794269,
+    "num_shown": 3.3681
+   },
+   "radius_5.0": {
+    "conversion": 0.9436023902648248,
+    "leg_per_order": 2.3655158844930444,
+    "price_per_order": 17.582657086084417,
+    "revenue_per_arrival": 16.591037253636017,
+    "fleet_km_per_arrival": 2.2321064428170483,
+    "cust_util_km": -3.124935257007528,
+    "moved_share": 0.08934734855669182,
+    "num_shown": 4.675
+   },
+   "radius_6.0": {
+    "conversion": 0.9466937513316752,
+    "leg_per_order": 2.5161363763693307,
+    "price_per_order": 17.51754480001746,
+    "revenue_per_arrival": 16.58375020084921,
+    "fleet_km_per_arrival": 2.3820105850071696,
+    "cust_util_km": -3.0672396729840226,
+    "moved_share": 0.045875921815390436,
+    "num_shown": 6.0048
+   },
+   "radius_8.0": {
+    "conversion": 0.9492474945758617,
+    "leg_per_order": 2.6816409683816986,
+    "price_per_order": 17.439133305506555,
+    "revenue_per_arrival": 16.554053597826563,
+    "fleet_km_per_arrival": 2.545540970588315,
+    "cust_util_km": -3.020869627196945,
+    "moved_share": 0.009444372620649913,
+    "num_shown": 8.363
+   },
+   "radius_15.0": {
+    "conversion": 0.95,
+    "leg_per_order": 2.7409414924809803,
+    "price_per_order": 17.40252988738718,
+    "revenue_per_arrival": 16.53240339301782,
+    "fleet_km_per_arrival": 2.603894417856931,
+    "cust_util_km": -3.0091738731629425,
+    "moved_share": 0.0,
+    "num_shown": 10.0
+   },
+   "value_0.0": {
+    "conversion": 0.8982200484315148,
+    "leg_per_order": 2.4818222789862054,
+    "price_per_order": 21.536429141946464,
+    "revenue_per_arrival": 19.34445242692104,
+    "fleet_km_per_arrival": 2.229222527629402,
+    "cust_util_km": -3.7249780681725992,
+    "moved_share": 0.42088787170883035,
+    "num_shown": 5.2913
+   },
+   "value_1.0": {
+    "conversion": 0.8942074287277817,
+    "leg_per_order": 2.3563354028241545,
+    "price_per_order": 21.575713439272384,
+    "revenue_per_arrival": 19.293163237499204,
+    "fleet_km_per_arrival": 2.107052621779629,
+    "cust_util_km": -3.7473404643584516,
+    "moved_share": 0.4311039331976277,
+    "num_shown": 4.3731
+   },
+   "value_2.0": {
+    "conversion": 0.8913700031090892,
+    "leg_per_order": 2.1972250651926406,
+    "price_per_order": 21.386493908289754,
+    "revenue_per_arrival": 19.063279141524756,
+    "fleet_km_per_arrival": 1.9585405131921325,
+    "cust_util_km": -3.757033214271739,
+    "moved_share": 0.4343603654963266,
+    "num_shown": 3.0382
+   },
+   "value_3.0": {
+    "conversion": 0.8893514020162545,
+    "leg_per_order": 2.082189054303101,
+    "price_per_order": 21.14522803212005,
+    "revenue_per_arrival": 18.80553819631937,
+    "fleet_km_per_arrival": 1.8517977547073623,
+    "cust_util_km": -3.757365822119276,
+    "moved_share": 0.4327601096186309,
+    "num_shown": 2.2078
+   },
+   "value_4.0": {
+    "conversion": 0.8884812695692793,
+    "leg_per_order": 2.0093650699035903,
+    "price_per_order": 20.905505781223777,
+    "revenue_per_arrival": 18.57415031748961,
+    "fleet_km_per_arrival": 1.7852832283361058,
+    "cust_util_km": -3.748817060636659,
+    "moved_share": 0.4275414988535491,
+    "num_shown": 1.8796
+   },
+   "value_6.0": {
+    "conversion": 0.8865754357268768,
+    "leg_per_order": 1.9112044130620642,
+    "price_per_order": 20.44854403661879,
+    "revenue_per_arrival": 18.12917683924553,
+    "fleet_km_per_arrival": 1.6944268852736295,
+    "cust_util_km": -3.734456767376783,
+    "moved_share": 0.42086210812978253,
+    "num_shown": 1.5561
+   },
+   "value_8.0": {
+    "conversion": 0.8865317108483179,
+    "leg_per_order": 1.8693378682297543,
+    "price_per_order": 20.156354653690464,
+    "revenue_per_arrival": 17.869247575601662,
+    "fleet_km_per_arrival": 1.6572272984752716,
+    "cust_util_km": -3.7286719752905673,
+    "moved_share": 0.41893933751647894,
+    "num_shown": 1.4046
+   }
+  },
+  "conv0.95_eps0.3": {
+   "full": {
+    "conversion": 0.95,
+    "leg_per_order": 2.7409414924809803,
+    "price_per_order": 17.40252988738718,
+    "revenue_per_arrival": 16.53240339301782,
+    "fleet_km_per_arrival": 2.603894417856931,
+    "cust_util_km": -3.0091738731629425
+   },
+   "order_random": {
+    "conversion": 0.963653279140013,
+    "leg_per_order": 2.6445015621446024,
+    "price_per_order": 17.3264606319935,
+    "revenue_per_arrival": 16.696700603910877,
+    "fleet_km_per_arrival": 2.548382602051533,
+    "cust_util_km": -3.052473238205207,
+    "moved_share": 0.045807234186740015
+   },
+   "order_customer_first": {
+    "conversion": 0.9681163451303266,
+    "leg_per_order": 2.4741011357521683,
+    "price_per_order": 17.10727266050465,
+    "revenue_per_arrival": 16.561830283235718,
+    "fleet_km_per_arrival": 2.395217749027179,
+    "cust_util_km": -3.061781836473135,
+    "moved_share": 0.09055790681248851
+   },
+   "order_fleet": {
+    "conversion": 0.9674853949545364,
+    "leg_per_order": 2.439298670690958,
+    "price_per_order": 17.497444479807154,
+    "revenue_per_arrival": 16.928521983241296,
+    "fleet_km_per_arrival": 2.3599858378255174,
+    "cust_util_km": -3.063835020239142,
+    "moved_share": 0.09294449643902335
+   },
+   "order_revenue": {
+    "conversion": 0.9638957180848463,
+    "leg_per_order": 2.5556500229112955,
+    "price_per_order": 18.117149855268117,
+    "revenue_per_arrival": 17.46304316939443,
+    "fleet_km_per_arrival": 2.463380114007637,
+    "cust_util_km": -3.0596016229592546,
+    "moved_share": 0.09097897987351608
+   },
+   "radius_1.5": {
+    "conversion": 0.9169401921620609,
+    "leg_per_order": 2.169926325987895,
+    "price_per_order": 18.05567308804656,
+    "revenue_per_arrival": 16.555972350968762,
+    "fleet_km_per_arrival": 1.9896926623288553,
+    "cust_util_km": -3.245515106116723,
+    "moved_share": 0.2456539471937344,
+    "num_shown": 1.1129
+   },
+   "radius_2.0": {
+    "conversion": 0.9199279594435756,
+    "leg_per_order": 2.160590751468317,
+    "price_per_order": 18.055700544342084,
+    "revenue_per_arrival": 16.60994375808087,
+    "fleet_km_per_arrival": 1.9875878411909107,
+    "cust_util_km": -3.2322549661292093,
+    "moved_share": 0.23453340345776164,
+    "num_shown": 1.2926
+   },
+   "radius_2.5": {
+    "conversion": 0.9252780950365188,
+    "leg_per_order": 2.160793415004148,
+    "price_per_order": 17.97163771376641,
+    "revenue_per_arrival": 16.62876270848024,
+    "fleet_km_per_arrival": 1.9993348148024916,
+    "cust_util_km": -3.2101916199974325,
+    "moved_share": 0.2166019972530023,
+    "num_shown": 1.6531
+   },
+   "radius_3.0": {
+    "conversion": 0.9312987794681067,
+    "leg_per_order": 2.1946051672393767,
+    "price_per_order": 17.836941755716044,
+    "revenue_per_arrival": 16.61152208654206,
+    "fleet_km_per_arrival": 2.0438331136644314,
+    "cust_util_km": -3.1782335251953584,
+    "moved_share": 0.18787946877452888,
+    "num_shown": 2.1563
+   },
+   "radius_3.5": {
+    "conversion": 0.936347356582548,
+    "leg_per_order": 2.255272447370953,
+    "price_per_order": 17.73002130894359,
+    "revenue_per_arrival": 16.60145858478158,
+    "fleet_km_per_arrival": 2.1117183944692455,
+    "cust_util_km": -3.143729463714759,
+    "moved_share": 0.15390978303407996,
+    "num_shown": 2.7367
+   },
+   "radius_4.0": {
+    "conversion": 0.9404687520099109,
+    "leg_per_order": 2.3252082158059335,
+    "price_per_order": 17.638413027112573,
+    "revenue_per_arrival": 16.588376287043914,
+    "fleet_km_per_arrival": 2.186785668882198,
+    "cust_util_km": -3.110759748901733,
+    "moved_share": 0.11912710310305806,
+    "num_shown": 3.3681
+   },
+   "radius_5.0": {
+    "conversion": 0.9452091047381295,
+    "leg_per_order": 2.4583215742576514,
+    "price_per_order": 17.535707700753807,
+    "revenue_per_arrival": 16.57491057677903,
+    "fleet_km_per_arrival": 2.3236279343625035,
+    "cust_util_km": -3.064859526592806,
+    "moved_share": 0.0673201941827869,
+    "num_shown": 4.675
+   },
+   "radius_6.0": {
+    "conversion": 0.9474852856373139,
+    "leg_per_order": 2.569349759834342,
+    "price_per_order": 17.489653788138313,
+    "revenue_per_arrival": 16.571189615151958,
+    "fleet_km_per_arrival": 2.4344210910988053,
+    "cust_util_km": -3.0376980270565563,
+    "moved_share": 0.03502823953630041,
+    "num_shown": 6.0048
+   },
+   "radius_8.0": {
+    "conversion": 0.9494197492154862,
+    "leg_per_order": 2.695119471368568,
+    "price_per_order": 17.430739140499085,
+    "revenue_per_arrival": 16.549087983413205,
+    "fleet_km_per_arrival": 2.55879965261252,
+    "cust_util_km": -3.0150272644113807,
+    "moved_share": 0.007296308005535141,
+    "num_shown": 8.363
+   },
+   "radius_15.0": {
+    "conversion": 0.95,
+    "leg_per_order": 2.7409414924809803,
+    "price_per_order": 17.40252988738718,
+    "revenue_per_arrival": 16.53240339301782,
+    "fleet_km_per_arrival": 2.603894417856931,
+    "cust_util_km": -3.0091738731629425,
+    "moved_share": 0.0,
+    "num_shown": 10.0
+   },
+   "value_0.0": {
+    "conversion": 0.9224669296213645,
+    "leg_per_order": 2.596620424083997,
+    "price_per_order": 19.75351983202828,
+    "revenue_per_arrival": 18.22196878866586,
+    "fleet_km_per_arrival": 2.39529646999689,
+    "cust_util_km": -3.253746485809172,
+    "moved_share": 0.25563909076357466,
+    "num_shown": 5.8351
+   },
+   "value_1.0": {
+    "conversion": 0.9193819129232311,
+    "leg_per_order": 2.5017325538264976,
+    "price_per_order": 19.778671927514658,
+    "revenue_per_arrival": 18.18415323179944,
+    "fleet_km_per_arrival": 2.3000476609593257,
+    "cust_util_km": -3.2611401783812126,
+    "moved_share": 0.2609319143680939,
+    "num_shown": 4.7445
+   },
+   "value_2.0": {
+    "conversion": 0.9192458349575634,
+    "leg_per_order": 2.3990611882645747,
+    "price_per_order": 19.629208605731986,
+    "revenue_per_arrival": 18.044068254332288,
+    "fleet_km_per_arrival": 2.205327005120553,
+    "cust_util_km": -3.256079991543286,
+    "moved_share": 0.25592718107528994,
+    "num_shown": 3.5558
+   },
+   "value_3.0": {
+    "conversion": 0.9184962304927776,
+    "leg_per_order": 2.3271280110911627,
+    "price_per_order": 19.46254794773109,
+    "revenue_per_arrival": 17.87627692577595,
+    "fleet_km_per_arrival": 2.137458306061388,
+    "cust_util_km": -3.2540324382819352,
+    "moved_share": 0.2533504953126092,
+    "num_shown": 2.582
+   },
+   "value_4.0": {
+    "conversion": 0.9188973129483147,
+    "leg_per_order": 2.274173803311462,
+    "price_per_order": 19.27283091800648,
+    "revenue_per_arrival": 17.709752543463356,
+    "fleet_km_per_arrival": 2.0897321970403513,
+    "cust_util_km": -3.2460644793117854,
+    "moved_share": 0.2458474132825916,
+    "num_shown": 2.2365
+   },
+   "value_6.0": {
+    "conversion": 0.9198238468989043,
+    "leg_per_order": 2.2127858125055258,
+    "price_per_order": 18.966179801735574,
+    "revenue_per_arrival": 17.445544466208712,
+    "fleet_km_per_arrival": 2.0353731584221504,
+    "cust_util_km": -3.241234675372577,
+    "moved_share": 0.24264903657584427,
+    "num_shown": 1.8804
+   },
+   "value_8.0": {
+    "conversion": 0.9202636533502627,
+    "leg_per_order": 2.1832164141829025,
+    "price_per_order": 18.76120263535509,
+    "revenue_per_arrival": 17.26525287845645,
+    "fleet_km_per_arrival": 2.0091347133702184,
+    "cust_util_km": -3.2397995917855535,
+    "moved_share": 0.24211296671617893,
+    "num_shown": 1.6858
+   }
+  }
+ },
+ "radius": {},
+ "value": {}
+}
