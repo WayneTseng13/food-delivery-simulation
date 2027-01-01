@@ -15,6 +15,17 @@ def run_replication(config, replication, duration):
     return SimulationRunner(s.build_infrastructure()).run_experiment(config, experiment)[0]
 
 
+def courier_km(orders):
+    """Real km driven for these delivered orders; a pair is one trip, counted once."""
+    solo = sum(o.delivery_time - o.assignment_time for o in orders if o.pair is None)
+    ends = {}
+    for o in orders:
+        if o.pair is not None:
+            start, end = ends.get(o.pair.pair_id, (o.assignment_time, o.delivery_time))
+            ends[o.pair.pair_id] = (start, max(end, o.delivery_time))
+    return s.DRIVER_SPEED * (solo + sum(end - start for start, end in ends.values()))
+
+
 def summarise(result, warmup):
     end = result['run_context']['simulation_duration']
     all_orders = result['repositories']['order'].find_all()
@@ -38,11 +49,17 @@ def summarise(result, warmup):
         'arrivals': arrivals,
         'conversion': len(orders) / arrivals,
         'revenue': sum(o.restaurant_price for o in orders) / arrivals,
+        # closeness score of the chosen restaurant as the platform saw it at arrival; 0 if the
+        # customer left. Platform value at any theta is then
+        # (1 - theta) * closeness + theta * 100 * revenue / highest price
+        'closeness': sum(o.feed_decision['closeness'][o.origin_restaurant_id]
+                         for o in orders) / arrivals,
         'price': np.mean([o.restaurant_price for o in orders]),
         'distance': np.mean([calculate_distance(o.restaurant_location, o.customer_location)
                              for o in orders]),
         'steering': np.mean(steering),
         'fulfilment': np.mean([o.delivery_time - o.arrival_time for o in done]),
+        'courier_km': courier_km(done) / len(done),
         'wait': np.mean([o.assignment_time - o.arrival_time for o in done]),
         'pickup_time': np.mean([o.pickup_time - o.assignment_time for o in done]),
         'bundled': np.mean([o.pair is not None for o in done]),

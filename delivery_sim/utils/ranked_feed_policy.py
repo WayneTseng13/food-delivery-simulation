@@ -106,14 +106,18 @@ class RankedFeedPolicy:
             trips.append(pickup + calculate_distance(r.location, customer_location))
         return trips
 
+    def closeness_scores(self, customer_location, idle_drivers):
+        """C_j per restaurant, on a 0 to 100 scale."""
+        return [100.0 * max(0.0, 1.0 - trip / self.distance_scale)
+                for trip in self.trip_distances(customer_location, idle_drivers)]
+
     def platform_values(self, customer_location, idle_drivers):
         """V_j per restaurant, on a 0 to 100 scale."""
         values = []
-        trips = self.trip_distances(customer_location, idle_drivers)
-        for r, trip in zip(self.restaurant_repository.find_all(), trips):
-            closeness = 100.0 * max(0.0, 1.0 - trip / self.distance_scale)
+        closeness = self.closeness_scores(customer_location, idle_drivers)
+        for r, c in zip(self.restaurant_repository.find_all(), closeness):
             revenue = 100.0 * r.price / self.max_price
-            values.append((1.0 - self.theta) * closeness + self.theta * revenue)
+            values.append((1.0 - self.theta) * c + self.theta * revenue)
         return values
 
     # ----- what an order of the list leads to -----
@@ -159,6 +163,7 @@ class RankedFeedPolicy:
         idle = self.driver_repository.find_available_drivers()
         attractions = [math.exp(u) for u in
                        self.platform_choice.utilities(customer_location, restaurants)]
+        closeness = self.closeness_scores(customer_location, idle)
         values = self.platform_values(customer_location, idle)
         customer_first = self._sorted_by(attractions)
 
@@ -186,5 +191,6 @@ class RankedFeedPolicy:
             'expected_value': sum(p * v for p, v in zip(shares, values)),
             'steering_share': moved / 2.0,                  # vs customer-first
             'values': {r.restaurant_id: v for r, v in zip(restaurants, values)},
+            'closeness': {r.restaurant_id: c for r, c in zip(restaurants, closeness)},
         }
         return display_weights, decision
