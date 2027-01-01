@@ -28,6 +28,7 @@ show/hide (assortment) code is not here.
 | `metrics.py` | Runs one replication and summarises it |
 | `load_pilot.py` | Load pilot under customer-first, over a range of courier intervals |
 | `stability_check.py` | Long runs at high load, and the precision for a given number of replications |
+| `greedy_offline.py` | Greedy against choice-aware at every theta, without the simulator |
 | `main_study.py` | The main runs (not run yet). Saves one row per replication in `results/main/` |
 | `main_analysis.py` | Turns those rows into the four tables of the main study |
 
@@ -37,18 +38,22 @@ Written down before any main result was seen; waiting for approval.
 
 | Item | Value |
 |---|---|
-| Feeds | random, customer-first, and greedy and choice-aware at theta 0, 0.25, 0.5, 0.75, 1 (12 feeds) |
+| Main study feeds | random, customer-first, and choice-aware at theta 0, 0.25, 0.5, 0.75, 1 (7 feeds) |
+| Sub-study feed | greedy at theta 0.5, compared with customer-first and choice-aware at theta 0.5 |
 | Attention curve q | 0.9 and 0.75 |
 | Load | one new courier every 7 min (low) or 10 min (high) on average |
 | Runs | 50 replications of 4,000 min, the first 1,000 min left out |
 | Comparison | every feed sees the same customers and couriers, so differences are taken replication by replication |
 
-12 feeds x 2 curves x 2 loads = 48 settings. The tables are:
+Main study: 7 feeds x 2 curves x 2 loads = 28 settings. Sub-study: 4 more. The tables are:
 
 1. Steering: how much choice each feed moves compared with customer-first (RQ1).
-2. Trade-off: orders, revenue, courier km, fulfilment time, price and distance against customer-first (RQ2).
-3. Gain split: platform value from customer-first to greedy, and from greedy to choice-aware (RQ3).
-4. Load: whether the change in fulfilment time is larger at high load than at low load.
+2. Trade-off: orders, revenue, courier km, fulfilment time, price, distance and platform value against customer-first (RQ2).
+3. Load: whether the change in fulfilment time is larger at high load than at low load.
+4. Sub-study: customer-first to greedy, and greedy to choice-aware (RQ3).
+
+Why greedy gets one theta: for a single customer choice-aware can never score below greedy, so only the
+size of the gap is open. `greedy_offline.py` gives that size at every theta in seconds.
 
 ## Checks
 
@@ -60,7 +65,7 @@ Written down before any main result was seen; waiting for approval.
 - The older test suite has 20 failures and 31 errors on `feed-curation-minimal` already
   (outdated imports). They are the same ones here.
 
-- `main_study.py` was tested with 2 very short replications per setting: all 48 settings run, nothing
+- `main_study.py` was tested with 2 very short replications per setting: all settings run, nothing
   is missing, and every feed sees the same number of arriving customers. `main_analysis.py` was
   tested on made-up data with known effects, and it returned them.
 

@@ -35,6 +35,7 @@ U0 = {0.9: -3.426, 0.75: -3.658}
 
 # Platform
 THETAS = (0.0, 0.25, 0.5, 0.75, 1.0)
+GREEDY_THETA = 0.5          # the one theta of the greedy sub-study: both goals count equally
 
 # Delivery system
 ORDER_INTERVAL = 1.0

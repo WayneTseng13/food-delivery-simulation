@@ -1,6 +1,9 @@
 """
-Main study: 48 settings = 2 loads x 2 attention curves x 12 feeds.
-The 12 feeds are random, customer-first, and greedy and choice-aware at five values of theta.
+Main study and the greedy sub-study, for 2 loads x 2 attention curves.
+
+Main study: random, customer-first, and choice-aware at five values of theta (7 feeds).
+Sub-study:  greedy at theta 0.5 only, to show what ignoring customer choice costs. It is
+            compared with customer-first and choice-aware from the main study.
 
 Replication r uses the same customers and couriers in every setting, so policies are compared
 replication by replication. Results are saved after each load and curve, one row per replication.
@@ -19,8 +22,8 @@ import metrics
 import settings as s
 
 DURATION, WARMUP = 4000, 1000
-FEEDS = [('random', 0.0), ('customer_first', 0.0)] + \
-        [(mode, theta) for mode in ('greedy', 'choice_aware') for theta in s.THETAS]
+MAIN_FEEDS = [('random', 0.0), ('customer_first', 0.0)] + [('choice_aware', t) for t in s.THETAS]
+FEEDS = MAIN_FEEDS + [('greedy', s.GREEDY_THETA)]
 
 
 def run(task):
