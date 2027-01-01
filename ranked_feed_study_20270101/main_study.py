@@ -1,5 +1,5 @@
 """
-Main study and the greedy sub-study, for 2 loads x 2 attention curves.
+Main study and the greedy sub-study, at low and high load, with one attention curve (q = 0.9).
 
 Main study: random, customer-first, and choice-aware at five values of theta (7 feeds).
 Sub-study:  greedy at theta 0.5 only, to show what ignoring customer choice costs. It is
@@ -63,6 +63,6 @@ if __name__ == '__main__':
         del args[i:i + 2]
     os.makedirs(folder, exist_ok=True)
     blocks = [(args[1], float(args[2]))] if len(args) == 3 else \
-             [(load, q) for load in s.COURIER_INTERVALS for q in s.U0]
+             [(load, s.MAIN_Q) for load in s.COURIER_INTERVALS]
     for load, q in blocks:
         run_block(load, q, int(args[0]), folder)

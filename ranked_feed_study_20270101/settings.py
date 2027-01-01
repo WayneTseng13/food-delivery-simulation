@@ -32,6 +32,7 @@ PRICE_LOW, PRICE_HIGH, PRICE_SEED = 10.0, 30.0, 1
 BETA = 0.4
 GAMMA = 0.085
 U0 = {0.9: -3.426, 0.75: -3.658}
+MAIN_Q = 0.9    # the curve of the main runs: each slot gets 10% less attention than the one above
 
 # Platform
 THETAS = (0.0, 0.25, 0.5, 0.75, 1.0)
