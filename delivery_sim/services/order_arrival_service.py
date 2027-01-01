@@ -51,10 +51,15 @@ class OrderArrivalService:
 
             # Feed policy (Dec 2026; may be None). When set, every arrival sees a
             # ranked feed: the policy returns position weights that multiply the
-            # odds of the restaurants in the feed's top positions. Mutually
-            # exclusive with curation_policy (validated in OperationalConfig).
+            # odds of the restaurants in the feed's top positions. Either the
+            # top-M FeedPolicy (Dec 2026) or the full-list RankedFeedPolicy (v2).
+            # Mutually exclusive with curation_policy (validated in OperationalConfig).
             self.feed_policy = feed_policy
             self._last_feed_decision = None
+
+            # Customers who left without ordering (only possible with an outside
+            # option). No Order is created for them; each one is recorded here.
+            self.lost_arrivals = []
 
             # Customer choice model. beta = proximity sensitivity, b = boost applied
             # to the slotted restaurant. The model draws on restaurant_selection.
@@ -63,6 +68,7 @@ class OrderArrivalService:
                 b=config.recommendation_boost,
                 selection_stream=self.restaurant_selection_stream,
                 price_sensitivity=getattr(config, 'customer_price_sensitivity', 0.0),
+                outside_utility=getattr(config, 'outside_option_utility', None),
             )
 
             # Under Policy U nothing is ever slotted, so the boost is inert whatever
@@ -114,6 +120,20 @@ class OrderArrivalService:
             (restaurant_location, curation_result, customer_complied,
             featuring_penalty, origin_restaurant_id) = \
                 self._select_restaurant_location(customer_location)
+
+            # Outside option: the customer left. Record it; no Order and no event.
+            if restaurant_location is None:
+                self.lost_arrivals.append({
+                    'arrival_time': self.env.now,
+                    'customer_location': customer_location,
+                    'arrival_state': arrival_state,
+                    'feed_decision': self._last_feed_decision,
+                })
+                self.logger.debug(
+                    f"[t={self.env.now:.2f}] Customer at "
+                    f"{format_location(customer_location)} left without ordering")
+                continue
+
             curation_decision = (
                 getattr(self.curation_policy, 'last_decision', None)
                 if self.curation_policy is not None else None)
@@ -197,6 +217,7 @@ class OrderArrivalService:
                               customer took R_F
                 origin_restaurant_id:
                     the restaurant the customer actually ordered from.
+            location is None when the customer left without ordering.
         """
         restaurants = self.restaurant_repository.find_all()
 
@@ -229,6 +250,10 @@ class OrderArrivalService:
         # One softmax draw resolves the customer's choice for every policy.
         selected = self.choice_model.select(customer_location, restaurants, boost_id,
                                             display_weights)
+        if selected is None:
+            # The customer left without ordering (outside option).
+            self._last_selected_price = None
+            return None, curation_result, None, featuring_penalty, None
         self._last_selected_price = selected.price
         if self._last_feed_decision is not None:
             ranking = self._last_feed_decision['ranking']

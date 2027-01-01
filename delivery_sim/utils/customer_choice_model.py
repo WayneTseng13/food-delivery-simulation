@@ -66,9 +66,14 @@ class CustomerChoiceModel:
     display_weights ({restaurant_id: w > 0}): multiplies a restaurant's odds by w,
         i.e. utility gets + ln w. Used for feed position effects. Restaurants not
         in the dict get w = 1. With display_weights=None nothing is added.
+
+    outside_utility (u0, or None): the customer may also leave without ordering,
+        an option with utility u0 plus its own Gumbel noise. select() then returns
+        None when the customer leaves. With None every customer orders and the
+        original code path runs unchanged.
     """
 
-    def __init__(self, beta, b, selection_stream, price_sensitivity=0.0):
+    def __init__(self, beta, b, selection_stream, price_sensitivity=0.0, outside_utility=None):
         if beta < 0:
             raise ValueError(f"beta (distance sensitivity) must be >= 0, got {beta}.")
         if b < 0:
@@ -79,6 +84,7 @@ class CustomerChoiceModel:
         self.b = b
         self.selection_stream = selection_stream
         self.price_sensitivity = price_sensitivity
+        self.outside_utility = outside_utility
 
     def utilities(self, customer_location, restaurants, boost_id=None, display_weights=None):
         """Deterministic utilities, aligned to `restaurants`. Consumes no randomness."""
@@ -122,6 +128,21 @@ class CustomerChoiceModel:
         total = sum(weights)
         return [w / total for w in weights]
 
+    def choice_probabilities_with_outside(self, customer_location, restaurants, boost_id=None,
+                                          display_weights=None):
+        """
+        (probabilities over `restaurants`, probability of leaving without ordering).
+        Requires outside_utility. Consumes no randomness.
+        """
+        if self.outside_utility is None:
+            raise ValueError("choice_probabilities_with_outside requires outside_utility.")
+        utilities = self.utilities(customer_location, restaurants, boost_id, display_weights)
+        u_max = max(max(utilities), self.outside_utility)
+        weights = [math.exp(u - u_max) for u in utilities]
+        outside_weight = math.exp(self.outside_utility - u_max)
+        total = sum(weights) + outside_weight
+        return [w / total for w in weights], outside_weight / total
+
     def select(self, customer_location, restaurants, boost_id, display_weights=None):
         """
         Sample one restaurant from the softmax, consuming exactly one draw from
@@ -130,7 +151,15 @@ class CustomerChoiceModel:
         This single draw replaces BOTH the old uniform restaurant draw (U) and
         the old compliance-coin-plus-uniform-fallback (curated). One arrival ->
         one draw on the selection stream, every policy (feed policies included).
+
+        With an outside option the same single draw also covers leaving, and
+        None is returned when the customer leaves.
         """
+        if self.outside_utility is not None:
+            probs, leave = self.choice_probabilities_with_outside(
+                customer_location, restaurants, boost_id, display_weights)
+            idx = self.selection_stream.choice(len(restaurants) + 1, p=probs + [leave])
+            return None if idx == len(restaurants) else restaurants[idx]
         probs = self.choice_probabilities(customer_location, restaurants, boost_id,
                                           display_weights)
         idx = self.selection_stream.choice(len(restaurants), p=probs)

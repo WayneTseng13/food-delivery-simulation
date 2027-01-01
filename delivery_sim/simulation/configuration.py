@@ -54,7 +54,12 @@ class OperationalConfig:
                  customer_price_sensitivity=0.0,      # gamma (per $), net price coefficient, >= 0
                  feed_policy=None,                    # None | 'random' | 'customer_first' | 'greedy' | 'aware'
                  feed_lambda=0.0,                     # km of fleet travel one $ of price is worth
-                 feed_position_weights=(2.0, 1.5, 1.25, 1.125)):  # odds multipliers, positions 1..M
+                 feed_position_weights=(2.0, 1.5, 1.25, 1.125),  # odds multipliers, positions 1..M
+                 # Ranked feed v2 (Jan 2027): every restaurant in one list. All off by default.
+                 outside_option_utility=None,         # u0, utility of not ordering; None = everyone orders
+                 ranked_feed_policy=None,             # None | 'random' | 'customer_first' | 'greedy' | 'choice_aware'
+                 attention_decay=1.0,                 # q in (0, 1]: slot m has weight q ** (m - 1)
+                 commercial_weight=0.0):              # theta in [0, 1]: 0 = operational, 1 = commercial
 
         # Arrival process parameters
         self.mean_order_inter_arrival_time = mean_order_inter_arrival_time
@@ -152,6 +157,23 @@ class OperationalConfig:
         self.feed_lambda = feed_lambda
         self.feed_position_weights = tuple(feed_position_weights)
 
+        # Ranked feed v2 parameters.
+        valid_ranked = {None, 'random', 'customer_first', 'greedy', 'choice_aware'}
+        if ranked_feed_policy not in valid_ranked:
+            raise ValueError(f"Invalid ranked_feed_policy: {ranked_feed_policy!r}. "
+                             f"Must be one of {valid_ranked}.")
+        if ranked_feed_policy is not None and (feed_policy is not None or curation_policy is not None):
+            raise ValueError("ranked_feed_policy cannot be combined with feed_policy or "
+                             "curation_policy (alternative display models).")
+        if not 0.0 < attention_decay <= 1.0:
+            raise ValueError(f"attention_decay (q) must be in (0, 1], got {attention_decay}.")
+        if not 0.0 <= commercial_weight <= 1.0:
+            raise ValueError(f"commercial_weight (theta) must be in [0, 1], got {commercial_weight}.")
+        self.outside_option_utility = outside_option_utility
+        self.ranked_feed_policy = ranked_feed_policy
+        self.attention_decay = attention_decay
+        self.commercial_weight = commercial_weight
+
     def __str__(self):
         return (f"OperationalConfig("
                 f"order_interval={self.mean_order_inter_arrival_time}min, "
@@ -169,7 +191,10 @@ class OperationalConfig:
                 f"platform_beta={self.platform_beta}, "
                 f"gamma={self.customer_price_sensitivity}, "
                 f"feed={self.feed_policy}, feed_lambda={self.feed_lambda}, "
-                f"feed_weights={self.feed_position_weights})")
+                f"feed_weights={self.feed_position_weights}, "
+                f"u0={self.outside_option_utility}, "
+                f"ranked_feed={self.ranked_feed_policy}, "
+                f"q={self.attention_decay}, theta={self.commercial_weight})")
 
 class ExperimentConfig:
     def __init__(self, simulation_duration, num_replications, operational_master_seed, 

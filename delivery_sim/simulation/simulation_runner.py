@@ -34,6 +34,7 @@ from delivery_sim.utils.priority_scoring import PriorityScorer
 from delivery_sim.event_collectors.collector_registry import EventCollectorRegistry
 from delivery_sim.utils.curation_policy import CurationPolicy
 from delivery_sim.utils.feed_policy import FeedPolicy
+from delivery_sim.utils.ranked_feed_policy import RankedFeedPolicy
 
 class SimulationRunner:
     """
@@ -244,6 +245,17 @@ class SimulationRunner:
                 config=self.config,
                 ordering_stream=self.operational_rng.get_stream('feed_ordering'),
             )
+        elif getattr(self.config, 'ranked_feed_policy', None) is not None:
+            # Ranked feed v2 (Jan 2027): every restaurant in one list. Distance is
+            # judged on the dispatcher's own scale.
+            feed_policy = RankedFeedPolicy(
+                restaurant_repository=self.restaurant_repository,
+                driver_repository=self.driver_repository,
+                config=self.config,
+                ordering_stream=self.operational_rng.get_stream('feed_ordering'),
+                distance_scale=(self.scoring_config.max_distance_ratio_multiplier
+                                * self.typical_distance),
+            )
         else:
             feed_policy = None
 
@@ -387,6 +399,7 @@ class SimulationRunner:
             'simulation_duration': self.env.now,   # actual end time (not config's nominal)
             'featured_restaurant_id': self.config.featured_restaurant_id,
             'feed_policy': getattr(self.config, 'feed_policy', None),
+            'ranked_feed_policy': getattr(self.config, 'ranked_feed_policy', None),
             # future: 'featured_tau', 'curation_policy', ... one line each
         }
 
@@ -396,4 +409,6 @@ class SimulationRunner:
             'system_snapshots': system_snapshots,
             'event_records': self.event_collector_registry.get_all_records(),
             'run_context': run_context,            # replaces the flat scalars
+            # Customers who left without ordering (empty without an outside option).
+            'lost_arrivals': self.services['order_arrival'].lost_arrivals,
         }
