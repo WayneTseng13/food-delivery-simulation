@@ -56,6 +56,15 @@ Main study: 7 feeds x 2 loads = 14 settings. Sub-study: 2 more. The tables are:
 Why greedy gets one theta: for a single customer choice-aware can never score below greedy, so only the
 size of the gap is open. `greedy_offline.py` gives that size at every theta in seconds.
 
+## Main results
+
+Tables: `results/main_tables.txt`. Figures: `results/figure_trade_off.png`, `results/figure_time_split.png`.
+
+`fewer_orders.py` was added after the main tables were seen (it had been announced before the runs as a
+possible check). It runs customer-first with as many orders as each choice-aware feed gets, and so splits
+the change in fulfilment time into fewer orders and different restaurants (`results/fewer_orders_table.txt`).
+`figures.py` draws both figures.
+
 ## Checks
 
 - `python -m pytest tests/unit/ranked_feed`: choice-aware ordering equals brute force over all
