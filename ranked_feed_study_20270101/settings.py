@@ -31,8 +31,9 @@ PRICE_LOW, PRICE_HIGH, PRICE_SEED = 10.0, 30.0, 1
 # Customers
 BETA = 0.4
 GAMMA = 0.085
-U0 = {0.9: -3.426, 0.75: -3.658}
-MAIN_Q = 0.9    # the curve of the main runs: each slot gets 10% less attention than the one above
+U0 = {0.9: -3.426, 0.85: -3.509, 0.75: -3.658}
+MAIN_Q = 0.85   # the curve of the main runs: each slot gets 15% less attention than the one above.
+                # Sensitivity values chosen in advance, for later: 0.9 and 0.75
 
 # Platform
 THETAS = (0.0, 0.25, 0.5, 0.75, 1.0)

@@ -6,6 +6,7 @@ Behaviour the settled values produce
 
 u0 for 90% ordering under customer-first
   q = 0.9: solved -3.426, used -3.426, ordering 90.00%, nearest 33.9% of orders
+  q = 0.85: solved -3.509, used -3.509, ordering 90.00%, nearest 36.0% of orders
   q = 0.75: solved -3.658, used -3.658, ordering 90.00%, nearest 39.8% of orders
 
 Distance scale: 2 x typical trip 10.784 km = 21.57 km

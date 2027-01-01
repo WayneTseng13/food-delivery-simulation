@@ -30,18 +30,18 @@ show/hide (assortment) code is not here.
 | `stability_check.py` | Long runs at high load, and the precision for a given number of replications |
 | `greedy_offline.py` | Greedy against choice-aware at every theta, without the simulator |
 | `curve_offline.py` | Steering, orders, revenue and trip length for six attention curves, without the simulator |
-| `main_study.py` | The main runs (not run yet). Saves one row per replication in `results/main/` |
+| `main_study.py` | The main runs. Saves one row per replication in `results/main/` |
 | `main_analysis.py` | Turns those rows into the four tables of the main study |
 
 ## Main study design
 
-Written down before any main result was seen; waiting for approval.
+Fixed on 1 January 2027, before any main run.
 
 | Item | Value |
 |---|---|
 | Main study feeds | random, customer-first, and choice-aware at theta 0, 0.25, 0.5, 0.75, 1 (7 feeds) |
 | Sub-study feed | greedy at theta 0.5, compared with customer-first and choice-aware at theta 0.5 |
-| Attention curve q | 0.9. Other curves are compared offline (`curve_offline.py`) |
+| Attention curve q | 0.85 (chosen in advance for the later sensitivity check: 0.9 and 0.75). Other curves are compared offline (`curve_offline.py`) |
 | Load | one new courier every 7 min (low) or 10 min (high) on average |
 | Runs | 100 replications of 4,000 min, the first 1,000 min left out |
 | Comparison | every feed sees the same customers and couriers, so differences are taken replication by replication |

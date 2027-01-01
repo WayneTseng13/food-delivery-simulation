@@ -1,5 +1,5 @@
 """
-Main study and the greedy sub-study, at low and high load, with one attention curve (q = 0.9).
+Main study and the greedy sub-study, at low and high load, with one attention curve (q = 0.85).
 
 Main study: random, customer-first, and choice-aware at five values of theta (7 feeds).
 Sub-study:  greedy at theta 0.5 only, to show what ignoring customer choice costs. It is
