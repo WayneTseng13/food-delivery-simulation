@@ -22,10 +22,11 @@ from scipy import stats
 
 import settings as s
 
-# column, label, factor for display
+# column, label, factor for display. Fulfilment = wait (until a courier is assigned) + travel
+# (pickup drive and delivery drive; a pair also includes the other order's stop).
 TRADE_OFF = [('conversion', 'orders, pts', 100), ('revenue', 'revenue $', 1),
              ('courier_km', 'courier km', 1), ('fulfilment', 'fulfil min', 1),
-             ('price', 'price $', 1), ('distance', 'rest. km', 1)]
+             ('wait', 'wait min', 1), ('travel', 'travel min', 1), ('price', 'price $', 1), ('distance', 'rest. km', 1)]
 
 
 def load_results(folder):

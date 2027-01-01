@@ -48,7 +48,7 @@ Written down before any main result was seen; waiting for approval.
 Main study: 7 feeds x 2 curves x 2 loads = 28 settings. Sub-study: 4 more. The tables are:
 
 1. Steering: how much choice each feed moves compared with customer-first (RQ1).
-2. Trade-off: orders, revenue, courier km, fulfilment time, price, distance and platform value against customer-first (RQ2).
+2. Trade-off: orders, revenue, courier km, fulfilment time (split into waiting and travel), price, distance and platform value against customer-first (RQ2).
 3. Load: whether the change in fulfilment time is larger at high load than at low load.
 4. Sub-study: customer-first to greedy, and greedy to choice-aware (RQ3).
 

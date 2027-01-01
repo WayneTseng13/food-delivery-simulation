@@ -61,6 +61,7 @@ def summarise(result, warmup):
         'fulfilment': np.mean([o.delivery_time - o.arrival_time for o in done]),
         'courier_km': courier_km(done) / len(done),
         'wait': np.mean([o.assignment_time - o.arrival_time for o in done]),
+        'travel': np.mean([o.delivery_time - o.assignment_time for o in done]),
         'pickup_time': np.mean([o.pickup_time - o.assignment_time for o in done]),
         'bundled': np.mean([o.pair is not None for o in done]),
         'delivered': len(done) / len(orders),
