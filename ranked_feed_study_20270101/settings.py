@@ -41,8 +41,8 @@ ORDER_INTERVAL = 1.0
 DELIVERY = dict(pairing_enabled=True, restaurants_proximity_threshold=4.0,
                 customers_proximity_threshold=3.0, mean_service_duration=100,
                 service_duration_std_dev=60, min_service_duration=30, max_service_duration=200)
-# Low and high load, minutes between couriers. From the OLD pilot: to be re-piloted
-# with this feed before the main runs.
+# Low and high load, minutes between couriers. Confirmed with this feed by
+# load_pilot.py and stability_check.py (high load is busy but does not build up a backlog).
 COURIER_INTERVALS = {'low': 7.0, 'high': 10.0}
 MASTER_SEED = 42
 

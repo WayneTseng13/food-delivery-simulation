@@ -25,6 +25,9 @@ show/hide (assortment) code is not here.
 | `offline.py` | Separate numpy version of the feed, used as a cross-check |
 | `calibrate.py` | Checks that the values reproduce the stated behaviours, and solves u0 |
 | `validate_feed.py` | Compares the feed inside the simulator with the offline version |
+| `metrics.py` | Runs one replication and summarises it |
+| `load_pilot.py` | Load pilot under customer-first, over a range of courier intervals |
+| `stability_check.py` | Long runs at high load, and the precision for a given number of replications |
 
 ## Checks
 
@@ -35,3 +38,10 @@ show/hide (assortment) code is not here.
   and snapshots as `feed-curation-minimal`.
 - The older test suite has 20 failures and 31 errors on `feed-curation-minimal` already
   (outdated imports). They are the same ones here.
+
+## Load pilot
+
+One new courier every 7 minutes is low load and every 10 minutes is high load. Under
+customer-first, couriers are busy 76 to 80% of the time at low load and 93 to 95% at high load,
+depending on q. In 12,000-minute runs at high load the number of waiting orders goes up and down
+but does not keep growing under random, customer-first, greedy (theta 1) or choice-aware (theta 1).

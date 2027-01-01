@@ -1,0 +1,14 @@
+95% margin of error of the difference to customer-first, q = 0.75 (spread estimated from 8 replications)
+ load          policy theta  reps  conversion     revenue  fulfilment    distance utilisation
+  low    choice_aware  0.00    20      0.0008      0.0310      0.0822      0.0093      0.0025
+  low    choice_aware  0.00    50      0.0005      0.0196      0.0520      0.0059      0.0016
+  low    choice_aware  1.00    20      0.0026      0.0576      0.1285      0.0144      0.0022
+  low    choice_aware  1.00    50      0.0016      0.0364      0.0812      0.0091      0.0014
+  low          greedy  1.00    20      0.0034      0.0727      0.1838      0.0311      0.0043
+  low          greedy  1.00    50      0.0022      0.0460      0.1163      0.0196      0.0027
+ high    choice_aware  0.00    20      0.0011      0.0327      0.2454      0.0103      0.0047
+ high    choice_aware  0.00    50      0.0007      0.0207      0.1552      0.0065      0.0030
+ high    choice_aware  1.00    20      0.0026      0.0576      0.3387      0.0144      0.0039
+ high    choice_aware  1.00    50      0.0016      0.0364      0.2142      0.0091      0.0025
+ high          greedy  1.00    20      0.0034      0.0727      0.3487      0.0311      0.0040
+ high          greedy  1.00    50      0.0022      0.0460      0.2205      0.0196      0.0025
