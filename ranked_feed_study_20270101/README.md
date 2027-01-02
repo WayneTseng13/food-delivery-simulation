@@ -63,7 +63,7 @@ Tables: `results/main_tables.txt`. Figures: `results/figure_trade_off.png`, `res
 `fewer_orders.py` was added after the main tables were seen (it had been announced before the runs as a
 possible check). It runs customer-first with as many orders as each choice-aware feed gets, and so splits
 the change in fulfilment time into fewer orders and different restaurants (`results/fewer_orders_table.txt`).
-`figures.py` draws both figures.
+`travel_by_state.py` (exploratory) shows why travel savings are smaller at high load. `figures.py` draws both figures.
 
 ## Checks
 
