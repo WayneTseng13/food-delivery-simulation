@@ -30,6 +30,7 @@ show/hide (assortment) code is not here.
 | `stability_check.py` | Long runs at high load, and the precision for a given number of replications |
 | `greedy_offline.py` | Greedy against choice-aware at every theta, without the simulator |
 | `curve_offline.py` | Steering, orders, revenue and trip length for six attention curves, without the simulator |
+| `sensitivity_offline.py` | Offline screen of 21 changed assumptions or combinations and 200 random maps |
 | `main_study.py` | The main runs. Saves one row per replication in `results/main/` |
 | `main_analysis.py` | Turns those rows into the four tables of the main study |
 

@@ -1,0 +1,40 @@
+beta: 20% nearest = 0.222, 40% nearest = 0.597
+
+Choice-aware minus customer-first. rev = revenue %, ord = customers who order (points), trip = km per order
+                                                     theta 0.25                          theta 1               gain by
+                                              rev    ord trip none trip idle     rev    ord trip none trip idle    0.75
+Main study                                   +6.8   -0.9     -0.28     -0.36   +13.4   -3.9     +0.20     +0.16     98%
+Attention: flatter, q 0.9                    +4.7   -0.6     -0.20     -0.26    +9.0   -2.6     +0.16     +0.13     98%
+Attention: steeper, q 0.75                  +10.6   -1.4     -0.39     -0.53   +21.4   -6.4     +0.22     +0.17     98%
+Distance matters less, 20% nearest          +11.0   -1.2     -0.54     -0.62   +18.6   -3.9     +0.11     +0.09     98%
+Distance matters more, 40% nearest           +4.9   -0.9     -0.19     -0.28   +10.7   -3.9     +0.16     +0.12     97%
+Price matters less, 60% at $10               +5.6   -0.6     -0.11     -0.22   +12.0   -3.0     +0.36     +0.32     99%
+Price matters more, 80% at $10               +7.3   -1.3     -0.51     -0.57   +13.4   -4.8     -0.02     -0.04     96%
+Customers leave more easily, 80% order       +4.5   -0.9     -0.25     -0.30    +9.4   -5.2     +0.10     +0.08     94%
+Customers leave less easily, 95% order       +9.2   -0.8     -0.26     -0.37   +15.9   -2.3     +0.24     +0.20     99%
+Narrow prices, $15 to $25                    +1.8   -0.4     -0.13     -0.23    +4.2   -2.4     +0.27     +0.24     93%
+Wide prices, $5 to $35                      +15.5   -1.4     -0.46     -0.53   +27.9   -5.1     +0.04     +0.02     99%
+Expensive restaurants central                +8.1   -1.1     -0.43     -0.46   +10.4   -2.6     -0.29     -0.16     99%
+Expensive restaurants remote                 +5.8   -0.9     -0.10     -0.28   +14.5   -4.1     +0.49     +0.32     98%
+Small city, 5 km                            +11.5   -1.3     -0.30     -0.33   +19.3   -3.9     +0.05     +0.03     98%
+Large city, 15 km                            +4.9   -0.9     -0.29     -0.42   +10.6   -3.9     +0.24     +0.18     97%
+5 restaurants                                +4.6   -0.5     -0.06     -0.15   +11.4   -2.6     +0.21     +0.16    100%
+20 restaurants                              +12.0   -1.7     -0.31     -0.54   +28.9   -9.3     +0.49     +0.43     98%
+Shorter distance scale, 16.2 km              +6.8   -1.0     -0.29     -0.39   +13.4   -3.9     +0.20     +0.16     98%
+Platform underrates distance, beta 0.2      +11.2   -0.8     -0.43     -0.53   +17.0   -4.5     +0.13     +0.09    102%
+Platform overrates distance, beta 0.6        +4.3   -0.7     -0.20     -0.27   +11.1   -3.0     +0.19     +0.16     91%
+Easy to steer: q 0.75, 20% nearest, 95%     +22.0   -1.4     -0.75     -0.91   +35.7   -4.4     +0.43     +0.36     98%
+Hard to steer: q 0.9, 40% nearest, 80%       +1.9   -0.5     -0.11     -0.14    +4.8   -3.1     +0.05     +0.04     94%
+
+200 random maps (new restaurant places, prices shuffled): share of maps where
+  theta 0.25 raises revenue and shortens trips, no courier idle: 100%
+  the same with couriers idle: 100%
+  the same at theta 0.5, no courier idle / idle: 80% / 100%
+  theta 1 lengthens trips, no courier idle / idle: 89% / 96%
+  theta 0.75 already gives 90% of the revenue gain: 100%
+  revenue % at theta 0.25: median +8.90, 90% of maps between +6.54 and +11.20
+  revenue % at theta 1.0: median +16.40, 90% of maps between +13.09 and +19.74
+  orders, points at theta 0.25: median -1.14, 90% of maps between -1.47 and -0.89
+  orders, points at theta 1.0: median -4.52, 90% of maps between -5.46 and -3.36
+  trip km at theta 0.25: median -0.25, 90% of maps between -0.34 and -0.15
+  trip km at theta 1.0: median +0.20, 90% of maps between -0.05 and +0.43
